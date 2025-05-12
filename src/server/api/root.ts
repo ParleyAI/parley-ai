@@ -1,6 +1,7 @@
 import { postRouter } from "@/server/api/routers/post";
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc";
 import { chatRouter } from "./routers/chat";
+import { productRouter } from "./routers/product";
 
 /**
  * This is the primary router for your server.
@@ -9,7 +10,8 @@ import { chatRouter } from "./routers/chat";
  */
 export const appRouter = createTRPCRouter({
   post: postRouter,
-  chat: chatRouter
+  chat: chatRouter,
+  product: productRouter
 });
 
 // export type definition of API

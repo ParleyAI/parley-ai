@@ -4,30 +4,134 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { verifyJwt } from "@/lib/verifyJwt"
+import { api } from "@/trpc/react"
+import type { Message } from "@prisma/client"
 import { AvatarImage } from "@radix-ui/react-avatar"
-import { useEffect, useState } from "react"
+import { useSearchParams } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
+import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormMessage,
+} from "@/components/ui/form"
+
+const formSchema = z.object({
+    message: z.string()
+        .min(1, {
+            message: "Message is required",
+        }),
+})
 
 export default function Page() {
-    const [access, setAccess] = useState(false)
+    const [access, setAccess] = useState(true)
+
+    const [currentChatId, setCurrentChatId] = useState<string | null>(null)
+    const [currentProductId, setCurrentProductId] = useState<string | null>(null)
+
+    const searchParams = useSearchParams()
+    const scrollableDivRef = useRef<HTMLDivElement | null>(null);
+
+    const productQuery = api.product.getProduct.useQuery({
+        productId: currentProductId!
+    }, {
+        enabled: !!currentProductId,
+    })
+    const messagesQuery = api.chat.getMessages.useQuery({
+        chatId: currentChatId!
+    }, {
+        enabled: !!currentChatId,
+        refetchOnWindowFocus: true,
+    })
+    const chatMutation = api.chat.createChat.useMutation()
+    const messageMutation = api.chat.addMessage.useMutation()
 
     useEffect(() => {
-        if (window.parent.origin === "http://localhost:3000") {
-            setAccess(true)
-        }
-    }, [])
+        const process = async () => {
+            if (!searchParams.get("token")) return setAccess(false)
 
-    function handleClick() {
-        window.parent.postMessage({
-            message: "Hello from the iframe!",
-        }, "*") // Use "*" to allow all origins, or specify the origin of the parent window
+            const res = await verifyJwt(searchParams.get("token")!) as unknown as {
+                allowedSiteUrl: string,
+                productId: string
+            }
+
+            if (!res) return setAccess(false)
+
+            console.log(document.referrer, window.parent.origin, res.allowedSiteUrl)
+
+            if (
+                res.allowedSiteUrl === window.parent.origin &&
+                document.referrer.startsWith(res.allowedSiteUrl)
+            ) {
+                setCurrentProductId(res.productId)
+            } else {
+                setAccess(false)
+            }
+        }
+
+        void process()
+    }, [searchParams]);
+
+    useEffect(() => {
+        const process = async () => {
+            const res = await verifyJwt(searchParams.get("token")!) as unknown as {
+                allowedSiteUrl: string,
+                productId: string
+            }
+
+            if (
+                window.parent.origin === productQuery.data?.allowedSiteUrl &&
+                res.allowedSiteUrl === window.parent.origin &&
+                res.productId === productQuery.data?.id
+            ) {
+                const chat = await chatMutation.mutateAsync({
+                    productId: currentProductId!
+                });
+
+                setCurrentChatId(chat.id);
+            } else {
+                setAccess(false);
+            }
+        }
+
+        if (currentProductId && productQuery.data) {
+            void process();
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [productQuery.data, currentProductId])
+
+    const form = useForm<z.infer<typeof formSchema>>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            message: "",
+        },
+    })
+
+    async function onSubmit(values: z.infer<typeof formSchema>) {
+        await messageMutation.mutateAsync({
+            chatId: currentChatId!,
+            message: values.message,
+        })
+        await messagesQuery.refetch()
+        form.reset()
     }
 
     useEffect(() => {
-        const chatContainer = document.getElementById('chat-container');
-        if (chatContainer) {
-            chatContainer.scrollTop = chatContainer.scrollHeight;
+        if (scrollableDivRef.current) {
+            scrollableDivRef.current.scrollTop = scrollableDivRef.current.scrollHeight;
         }
-    }, []);
+    }, [messagesQuery.data]);
+
+    // function handleClick() {
+    //     window.parent.postMessage({
+    //         message: "Hello from the iframe!",
+    //     }, "*") // Use "*" to allow all origins, or specify the origin of the parent window
+    // }
 
     if (!access) {
         return (
@@ -61,61 +165,42 @@ export default function Page() {
                     Chat with Parley
                 </h1>
             </CardHeader>
-            <CardContent className="space-y-4 overflow-y-auto" id="chat-container">
-                <div className="flex items-start space-x-4">
-                    <Avatar className="size-6 mt-1.5">
-                        <AvatarImage src="https://github.com/shadcn.png" />
-                        <AvatarFallback>CN</AvatarFallback>
-                    </Avatar>
-                    <div className="p-4 border rounded-lg shadow-sm">
-                        <p className="text-sm">Hello! How can I assist you today?</p>
-                    </div>
-                </div>
-                <div className="flex items-start justify-end space-x-4">
-                    <div className="p-4 flex items-center gap-2 border rounded-lg shadow-sm">
-                        <p className="text-sm">I need help with my account.</p>
-                    </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                    <Avatar className="size-6 mt-1.5">
-                        <AvatarImage src="https://github.com/shadcn.png" />
-                        <AvatarFallback>CN</AvatarFallback>
-                    </Avatar>
-                    <div className="p-4 border rounded-lg shadow-sm">
-                        <p className="text-sm">Sure! Can you provide more details?</p>
-                    </div>
-                </div>
-                <div className="flex items-start justify-end space-x-4">
-                    <div className="p-4 flex items-center gap-2 border rounded-lg shadow-sm">
-                        <p className="text-sm">I need help with my account.</p>
-                    </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                    <Avatar className="size-6 mt-1.5">
-                        <AvatarImage src="https://github.com/shadcn.png" />
-                        <AvatarFallback>CN</AvatarFallback>
-                    </Avatar>
-                    <div className="p-4 border rounded-lg shadow-sm">
-                        <p className="text-sm">Sure! Can you provide more details?</p>
-                    </div>
-                </div>
-                <div className="flex items-start justify-end space-x-4">
-                    <div className="p-4 flex items-center gap-2 border rounded-lg shadow-sm">
-                        <p className="text-sm">I need help with my account.</p>
-                    </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                    <Avatar className="size-6 mt-1.5">
-                        <AvatarImage src="https://github.com/shadcn.png" />
-                        <AvatarFallback>CN</AvatarFallback>
-                    </Avatar>
-                    <div className="p-4 border rounded-lg shadow-sm">
-                        <p className="text-sm">Sure! Can you provide more details?</p>
-                    </div>
-                </div>
+            <CardContent className="space-y-4 overflow-y-auto min-h-[300px]" ref={scrollableDivRef}>
+                {
+                    messagesQuery.data?.map((message: Message) => (
+                        <div key={message.id} className={`flex items-start ${message.side === "user" ? "justify-end" : "space-x-4"}`}>
+                            {message.side === "assistant" && (
+                                <Avatar className="size-6 mt-1.5">
+                                    <AvatarImage src="https://github.com/shadcn.png" />
+                                </Avatar>
+                            )}
+                            <div className={`p-4 ${message.side === "user" ? "flex items-center gap-2" : ""} border rounded-lg shadow-sm`}>
+                                <p className="text-sm">{message.content}</p>
+                            </div>
+                        </div>
+                    ))
+                }
             </CardContent>
             <CardFooter className="grid grid-cols-1 gap-y-2">
-                <Input placeholder="Type your offer here..." className="w-full" />
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-x-2">
+                        <FormField
+                            control={form.control}
+                            name="message"
+                            render={({ field }) => (
+                                <FormItem className="w-full">
+                                    <FormControl>
+                                        <Input autoComplete="off" className="col-span-2 placeholder:text-xs text-sm" placeholder="Type your message here..." {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <Button type="submit" disabled={messageMutation.isPending}>
+                            Send
+                        </Button>
+                    </form>
+                </Form>
                 <p className="text-center mx-auto text-[.6rem]">
                     Provided by ParleyAI
                 </p>
