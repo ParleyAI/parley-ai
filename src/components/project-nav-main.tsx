@@ -1,0 +1,58 @@
+"use client"
+
+import { IconCirclePlusFilled, IconMail, type Icon } from "@tabler/icons-react"
+
+import { Button } from "@/components/ui/button"
+import {
+    SidebarGroup,
+    SidebarGroupContent,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from "@/components/ui/sidebar"
+import Link from "next/link"
+import { useParams } from "next/navigation"
+
+export function ProjectNavMain({
+    items,
+}: {
+    items: {
+        title: string
+        url: string
+        icon?: Icon
+    }[]
+}) {
+    const params = useParams()
+
+    return (
+        <SidebarGroup>
+            <SidebarGroupContent className="flex flex-col gap-2">
+                <SidebarMenu>
+                    <Link href={`/dashboard/projects/${params.projectId as string}/products/new`} passHref>
+                        <SidebarMenuItem className="flex items-center gap-2">
+                            <SidebarMenuButton
+                                tooltip="Quick Create"
+                                className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
+                            >
+                                <IconCirclePlusFilled />
+                                <span>Create Product</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </Link>
+                </SidebarMenu>
+                <SidebarMenu>
+                    {items.map((item) => (
+                        <Link key={item.title} href={item.url} passHref>
+                            <SidebarMenuItem key={item.title}>
+                                <SidebarMenuButton tooltip={item.title}>
+                                    {item.icon && <item.icon />}
+                                    <span>{item.title}</span>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        </Link>
+                    ))}
+                </SidebarMenu>
+            </SidebarGroupContent>
+        </SidebarGroup>
+    )
+}

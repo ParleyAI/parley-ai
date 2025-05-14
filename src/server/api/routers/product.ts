@@ -7,7 +7,6 @@ export const productRouter = createTRPCRouter({
         .input(z.object({
             name: z.string().min(1),
             description: z.string().min(1),
-            allowedSiteUrl: z.string().min(1),
             currency: z.string().min(1),
             minimumPrice: z.number().min(0),
             price: z.number().min(0),
@@ -18,7 +17,6 @@ export const productRouter = createTRPCRouter({
                 data: {
                     name: input.name,
                     description: input.description,
-                    allowedSiteUrl: input.allowedSiteUrl,
                     currency: input.currency,
                     minimumPrice: input.minimumPrice,
                     price: input.price,
@@ -45,5 +43,19 @@ export const productRouter = createTRPCRouter({
             }
 
             return product
+        }),
+
+    getAllProducts: publicProcedure
+        .input(z.object({
+            projectId: z.string().min(1)
+        }))
+        .query(async ({ ctx, input }) => {
+            const products = await ctx.db.product.findMany({
+                where: {
+                    projectId: input.projectId
+                }
+            });
+
+            return products
         }),
 });

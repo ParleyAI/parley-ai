@@ -34,6 +34,8 @@ export default function Page() {
     const [currentChatId, setCurrentChatId] = useState<string | null>(null)
     const [currentProductId, setCurrentProductId] = useState<string | null>(null)
 
+    const [accepted, setAccepted] = useState(false)
+
     const searchParams = useSearchParams()
     const scrollableDivRef = useRef<HTMLDivElement | null>(null);
 
@@ -42,11 +44,15 @@ export default function Page() {
     }, {
         enabled: !!currentProductId,
     })
+    const projectQuery = api.project.getById.useQuery({
+        projectId: productQuery.data?.projectId ?? ""
+    }, {
+        enabled: !!productQuery.data?.projectId,
+    })
     const messagesQuery = api.chat.getMessages.useQuery({
         chatId: currentChatId!
     }, {
         enabled: !!currentChatId,
-        refetchOnWindowFocus: true,
     })
     const chatMutation = api.chat.createChat.useMutation()
     const messageMutation = api.chat.addMessage.useMutation()
@@ -56,37 +62,28 @@ export default function Page() {
             if (!searchParams.get("token")) return setAccess(false)
 
             const res = await verifyJwt(searchParams.get("token")!) as unknown as {
-                allowedSiteUrl: string,
                 productId: string
             }
 
             if (!res) return setAccess(false)
 
-            console.log(document.referrer, window.parent.origin, res.allowedSiteUrl)
-
-            if (
-                res.allowedSiteUrl === window.parent.origin &&
-                document.referrer.startsWith(res.allowedSiteUrl)
-            ) {
-                setCurrentProductId(res.productId)
-            } else {
-                setAccess(false)
-            }
+            setCurrentProductId(res.productId)
         }
 
-        void process()
-    }, [searchParams]);
+        if (!currentChatId) {
+            void process()
+        }
+    }, [currentChatId, searchParams]);
 
     useEffect(() => {
         const process = async () => {
             const res = await verifyJwt(searchParams.get("token")!) as unknown as {
-                allowedSiteUrl: string,
                 productId: string
-            }
+            };
 
             if (
-                window.parent.origin === productQuery.data?.allowedSiteUrl &&
-                res.allowedSiteUrl === window.parent.origin &&
+                window.parent.origin === projectQuery.data?.allowedSiteUrl &&
+                document.referrer.startsWith(projectQuery.data?.allowedSiteUrl) &&
                 res.productId === productQuery.data?.id
             ) {
                 const chat = await chatMutation.mutateAsync({
@@ -99,11 +96,11 @@ export default function Page() {
             }
         }
 
-        if (currentProductId && productQuery.data) {
+        if (currentProductId && productQuery.data && !currentChatId && projectQuery.data) {
             void process();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [productQuery.data, currentProductId])
+    }, [productQuery.data, currentProductId, currentChatId, projectQuery.data]);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -113,11 +110,27 @@ export default function Page() {
     })
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
-        await messageMutation.mutateAsync({
+        const chat = await messageMutation.mutateAsync({
             chatId: currentChatId!,
             message: values.message,
         })
+
         await messagesQuery.refetch()
+
+        if (chat.negotiation.accepted) {
+            setAccepted(true)
+        }
+
+        window.parent.postMessage({
+            token: searchParams.get("token"),
+            type: chat.negotiation.accepted ? "accepted" : "message",
+            message: chat.negotiation.accepted ? "Negotiation accepted" : values.message,
+            data: {
+                price: chat.negotiation.price,
+                accepted: chat.negotiation.accepted
+            }
+        }, projectQuery.data ? projectQuery.data?.allowedSiteUrl : "")
+
         form.reset()
     }
 
@@ -182,25 +195,34 @@ export default function Page() {
                 }
             </CardContent>
             <CardFooter className="grid grid-cols-1 gap-y-2">
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-x-2">
-                        <FormField
-                            control={form.control}
-                            name="message"
-                            render={({ field }) => (
-                                <FormItem className="w-full">
-                                    <FormControl>
-                                        <Input autoComplete="off" className="col-span-2 placeholder:text-xs text-sm" placeholder="Type your message here..." {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <Button type="submit" disabled={messageMutation.isPending}>
-                            Send
-                        </Button>
-                    </form>
-                </Form>
+                {
+                    accepted ? (
+                        <div className="flex items-center justify-center">
+                            <p className="text-sm text-green-500">Negotiation accepted</p>
+                        </div>
+                    ) : (
+                        <Form {...form}>
+                            <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-x-2">
+                                <FormField
+                                    control={form.control}
+                                    disabled={accepted}
+                                    name="message"
+                                    render={({ field }) => (
+                                        <FormItem className="w-full">
+                                            <FormControl>
+                                                <Input autoComplete="off" className="col-span-2 placeholder:text-xs text-sm" placeholder="Type your message here..." {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <Button type="submit" disabled={messageMutation.isPending || accepted}>
+                                    Send
+                                </Button>
+                            </form>
+                        </Form>
+                    )
+                }
                 <p className="text-center mx-auto text-[.6rem]">
                     Provided by ParleyAI
                 </p>

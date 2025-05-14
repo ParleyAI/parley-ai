@@ -1,0 +1,69 @@
+import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import { z } from "zod";
+
+export const projectRouter = createTRPCRouter({
+    create: publicProcedure
+        .input(z.object({
+            name: z.string().min(1),
+            allowedSiteUrl: z.string().min(1),
+        }))
+        .mutation(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const project = await ctx.db.project.create({
+                data: {
+                    name: input.name,
+                    slug: input.name.toLowerCase().replace(/\s+/g, "-"),
+                    allowedSiteUrl: input.allowedSiteUrl,
+                    user: {
+                        connect: {
+                            clerkUserId: ctx.auth.userId
+                        }
+                    }
+                }
+            });
+
+            return project
+        }),
+
+    getAll: publicProcedure
+        .query(async ({ ctx }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const projects = await ctx.db.project.findMany({
+                where: {
+                    user: {
+                        clerkUserId: ctx.auth.userId
+                    }
+                }
+            });
+
+            return projects
+        }),
+
+    getById: publicProcedure
+        .input(z.object({
+            projectId: z.string().min(1)
+        }))
+        .query(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const project = await ctx.db.project.findUnique({
+                where: {
+                    id: input.projectId
+                }
+            });
+
+            if (!project) {
+                throw new Error("Project not found")
+            }
+
+            return project
+        }),
+});

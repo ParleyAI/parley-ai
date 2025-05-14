@@ -5,7 +5,7 @@ import * as jose from "jose";
 
 export const verifyJwt = async (token: string) => {
     try {
-        const secret = new TextEncoder().encode(env.JWT_SECRET as string);
+        const secret = new TextEncoder().encode(env.JWT_SECRET);
         const { payload } = await jose.jwtVerify(token, secret);
 
         return payload;
@@ -17,7 +17,7 @@ export const verifyJwt = async (token: string) => {
 
 export const signJwt = async (payload: object, jwtPayload?: jose.JWTPayload) => {
     try {
-        const secret = new TextEncoder().encode(env.JWT_SECRET as string);
+        const secret = new TextEncoder().encode(env.JWT_SECRET);
         const token = await new jose.SignJWT({
             ...payload,
             ...jwtPayload

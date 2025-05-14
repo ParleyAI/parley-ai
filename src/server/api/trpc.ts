@@ -12,6 +12,7 @@ import { ZodError } from "zod";
 
 import { db } from "@/server/db";
 import { openAi } from "../openai";
+import { auth } from "@clerk/nextjs/server";
 
 /**
  * 1. CONTEXT
@@ -29,6 +30,7 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
   return {
     db,
     openAi: openAi,
+    auth: await auth(),
     ...opts,
   };
 };

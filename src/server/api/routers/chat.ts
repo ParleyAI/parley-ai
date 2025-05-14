@@ -135,5 +135,7 @@ export const chatRouter = createTRPCRouter({
                     }
                 ]
             })
+
+            return assistantMessage
         }),
 });
