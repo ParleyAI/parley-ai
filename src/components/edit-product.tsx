@@ -2,14 +2,13 @@
 import {
     Sheet,
     SheetContent,
-    SheetDescription,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
 import { Input } from "@/components/ui/input"
 import { api } from "@/trpc/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"

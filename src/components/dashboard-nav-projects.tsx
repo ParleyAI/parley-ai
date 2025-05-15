@@ -4,7 +4,6 @@ import {
   IconBlocks,
   IconDots,
   IconFolder,
-  IconShare3,
   IconTrash,
 } from "@tabler/icons-react"
 

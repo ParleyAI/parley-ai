@@ -1,8 +1,6 @@
 "use client"
 
-import { DashboardAppSidebar } from "@/components/dashboard-app-sidebar"
 import { ProjectAppSidebar } from "@/components/project-app-sidebar"
-import { DashboardSiteHeader } from "@/components/dashboard-site-header"
 import {
     SidebarInset,
     SidebarProvider,

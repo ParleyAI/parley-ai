@@ -6,7 +6,6 @@ import {
     IconDashboard,
     IconFolder,
     IconHelp,
-    IconInnerShadowTop,
     IconSearch,
     IconSettings,
 } from "@tabler/icons-react"
@@ -22,7 +21,6 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { ProjectNavMain } from "./project-nav-main"
-import { ProjectNavProject } from "./project-nav-projects"
 import { useParams } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"

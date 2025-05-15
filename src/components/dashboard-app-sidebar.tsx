@@ -3,14 +3,7 @@
 import * as React from "react"
 import {
   IconBook,
-  IconChartBar,
-  IconDashboard,
   IconFolder,
-  IconHelp,
-  IconInnerShadowTop,
-  IconSearch,
-  IconSettings,
-  IconUsers,
 } from "@tabler/icons-react"
 
 import { DashboardNavProject } from "@/components/dashboard-nav-projects"

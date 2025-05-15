@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { IconDotsVertical } from "@tabler/icons-react"
 import { signJwt } from "@/lib/verifyJwt"
-import type { title } from "process"
 import { toast } from "sonner"
 import DeleteProduct from "@/components/delete-product"
 import EditProduct from "@/components/edit-product"
