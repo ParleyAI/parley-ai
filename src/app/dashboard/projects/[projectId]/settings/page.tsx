@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import DeleteProject from "@/components/delete-project"
 
 const formSchema = z.object({
     name: z.string().min(1, { message: "Name is required" }),
@@ -115,6 +116,18 @@ export default function SettingsPage() {
                 </CardContent>
             </Card>
 
+            <Card className="mt-4">
+                <CardHeader>
+                    <CardTitle>Danger Zone</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <DeleteProject projectId={params.projectId as string}>
+                        <Button variant="destructive">
+                            Delete Project
+                        </Button>
+                    </DeleteProject>
+                </CardContent>
+            </Card>
         </main>
     )
 }

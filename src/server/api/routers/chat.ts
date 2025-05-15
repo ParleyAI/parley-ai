@@ -138,4 +138,25 @@ export const chatRouter = createTRPCRouter({
 
             return assistantMessage
         }),
+
+    chats: publicProcedure
+        .query(async ({ ctx }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const chats = await ctx.db.chat.findMany({
+                where: {
+                    product: {
+                        project: {
+                            user: {
+                                clerkUserId: ctx.auth.userId
+                            }
+                        }
+                    }
+                }
+            })
+
+            return chats
+        })
 });

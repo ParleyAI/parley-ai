@@ -117,4 +117,49 @@ export const projectRouter = createTRPCRouter({
 
             return project
         }),
+
+    chats: publicProcedure
+        .input(z.object({
+            projectId: z.string().min(1)
+        }))
+        .query(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const chats = await ctx.db.chat.findMany({
+                where: {
+                    product: {
+                        projectId: input.projectId
+                    }
+                }
+            });
+
+            return chats
+        }),
+
+    messages: publicProcedure
+        .input(z.object({
+            projectId: z.string().min(1)
+        }))
+        .query(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const messages = await ctx.db.chat.findMany({
+                where: {
+                    product: {
+                        projectId: input.projectId
+                    }
+                },
+                include: {
+                    messages: true,
+                }
+            }).then((chats) => {
+                return chats.flatMap(chat => chat.messages)
+            })
+
+            return messages
+        }),
 });

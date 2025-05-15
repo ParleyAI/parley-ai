@@ -20,7 +20,7 @@ export default function ProjectPage() {
                                 <CardDescription>{project.id}</CardDescription>
                             </CardHeader>
                             <CardFooter>
-                                <p className="text-sm text-gray-500">Created on: {new Date(project.createdAt).toLocaleDateString()}</p>
+                                <p className="text-sm text-gray-500">Created on: {new Date(project.createdAt).toUTCString()}</p>
                             </CardFooter>
                         </Card>
                     </Link>

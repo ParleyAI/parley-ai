@@ -59,14 +59,14 @@ export const columns: ColumnDef<Product>[] = [
         accessorKey: "createdAt",
         header: "Created At",
         cell: ({ row }) => {
-            return new Date(row.getValue("createdAt")).toLocaleDateString()
+            return new Date(row.getValue("createdAt")).toUTCString()
         }
     },
     {
         accessorKey: "updatedAt",
         header: "Updated At",
         cell: ({ row }) => {
-            return new Date(row.getValue("updatedAt")).toLocaleDateString()
+            return new Date(row.getValue("updatedAt")).toUTCString()
         }
     },
     {
