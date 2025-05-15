@@ -171,8 +171,8 @@ export default function Page() {
         <Card className="h-screen">
             <CardHeader className="flex items-center gap-x-2">
                 <Avatar className="size-8">
-                    <AvatarImage src="https://github.com/shadcn.png" />
-                    <AvatarFallback>CN</AvatarFallback>
+                    <AvatarImage src="/logo.png" />
+                    <AvatarFallback>P</AvatarFallback>
                 </Avatar>
                 <h1 className="text-base font-semibold">
                     Chat with Parley

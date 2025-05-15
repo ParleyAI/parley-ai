@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import {
+  IconBook,
   IconChartBar,
   IconDashboard,
   IconFolder,
@@ -36,19 +37,9 @@ const data = {
   ],
   navSecondary: [
     {
-      title: "Settings",
+      title: "Documentations",
       url: "#",
-      icon: IconSettings,
-    },
-    {
-      title: "Get Help",
-      url: "#",
-      icon: IconHelp,
-    },
-    {
-      title: "Search",
-      url: "#",
-      icon: IconSearch,
+      icon: IconBook,
     },
   ],
 }
