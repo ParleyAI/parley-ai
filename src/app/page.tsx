@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { initWidget } from "parleyai-nodejs-sdk";
+import HeroSection from "@/components/hero-section";
 
 export default function Home() {
   const [text, setText] = useState("");
@@ -20,8 +21,6 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="">
-      Frame {text}
-    </main>
+    <HeroSection />
   );
 }
