@@ -38,7 +38,7 @@ const formSchema = z.object({
         .min(1, { message: "Price is required" }),
 })
 
-const currencies = [
+export const currencies = [
     { value: "AED", label: "AED - United Arab Emirates Dirham" },
     { value: "AUD", label: "AUD - Australian Dollar" },
     { value: "BHD", label: "BHD - Bahraini Dinar" },

@@ -18,6 +18,7 @@ import { api } from "@/trpc/react"
 import { useRouter } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import DashboardLayout from "@/app/_components/dashboard"
+import { toast } from "sonner"
 
 const formSchema = z.object({
     name: z.string().min(1, { message: "Name is required" }),
@@ -48,6 +49,7 @@ export default function NewProjectPage() {
         })
 
         router.push("/dashboard")
+        toast.success("Project created successfully")
     }
 
     return (

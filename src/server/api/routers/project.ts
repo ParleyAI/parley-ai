@@ -56,13 +56,64 @@ export const projectRouter = createTRPCRouter({
 
             const project = await ctx.db.project.findUnique({
                 where: {
-                    id: input.projectId
+                    id: input.projectId,
+                    user: {
+                        clerkUserId: ctx.auth.userId
+                    }
                 }
             });
 
             if (!project) {
                 throw new Error("Project not found")
             }
+
+            return project
+        }),
+
+    edit: publicProcedure
+        .input(z.object({
+            projectId: z.string().min(1),
+            name: z.string().min(1),
+            allowedSiteUrl: z.string().min(1),
+        }))
+        .mutation(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const project = await ctx.db.project.update({
+                where: {
+                    id: input.projectId,
+                    user: {
+                        clerkUserId: ctx.auth.userId
+                    }
+                },
+                data: {
+                    name: input.name,
+                    allowedSiteUrl: input.allowedSiteUrl,
+                }
+            });
+
+            return project
+        }),
+
+    delete: publicProcedure
+        .input(z.object({
+            projectId: z.string().min(1)
+        }))
+        .mutation(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const project = await ctx.db.project.delete({
+                where: {
+                    id: input.projectId,
+                    user: {
+                        clerkUserId: ctx.auth.userId
+                    }
+                }
+            });
 
             return project
         }),

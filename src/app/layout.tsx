@@ -4,6 +4,7 @@ import {
 } from '@clerk/nextjs'
 import { type Metadata } from "next";
 import { Geist } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner"
 
 import { TRPCReactProvider } from "@/trpc/react";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -33,6 +34,7 @@ export default function RootLayout({
               enableSystem
               disableTransitionOnChange>
               {children}
+              <Toaster />
             </ThemeProvider>
           </TRPCReactProvider>
         </ClerkProvider>

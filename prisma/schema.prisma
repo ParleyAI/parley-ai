@@ -62,7 +62,7 @@ model Chat {
 
     messages Message[]
 
-    product   Product @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: Cascade)
+    product   Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
     productId String
 
     createdAt DateTime @default(now())

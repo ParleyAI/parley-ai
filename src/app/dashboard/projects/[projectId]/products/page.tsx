@@ -1,9 +1,9 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { signJwt } from "@/lib/verifyJwt"
 import { api } from "@/trpc/react"
 import { useParams } from "next/navigation"
+import { DataTable } from "./data-table"
+import { columns } from "./columns"
 
 export default function ProductsPage() {
     const params = useParams()
@@ -13,27 +13,10 @@ export default function ProductsPage() {
         enabled: !!params.projectId,
     })
 
-    async function handleClick(productId: string) {
-        await signJwt({
-            productId
-        }).then((jwt) => {
-            console.log(jwt)
-        })
-    }
-
     return (
-        <main className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {products.data?.map((product) => (
-                <Card key={product.id} className="" onClick={() => handleClick(product.id)}>
-                    <CardHeader>
-                        <CardTitle className="text-xl font-bold">{product.name}</CardTitle>
-                        <CardDescription>{product.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <p>Price: {product.price} {product.currency}</p>
-                    </CardContent>
-                </Card>
-            ))}
+        <main className="">
+            <h1 className="text-2xl font-bold mb-6">Products</h1>
+            <DataTable columns={columns} data={products.data ?? []} />
         </main>
     )
 }

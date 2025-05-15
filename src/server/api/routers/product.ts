@@ -2,6 +2,16 @@ import { z } from "zod";
 
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
 
+const editProductSchema = z.object({
+    productId: z.string().min(1),
+    projectId: z.string().min(1),
+    name: z.string().min(1),
+    description: z.string().min(1),
+    currency: z.string().min(1),
+    minimumPrice: z.number().min(0),
+    price: z.number().min(0),
+})
+
 export const productRouter = createTRPCRouter({
     createProduct: publicProcedure
         .input(z.object({
@@ -13,6 +23,23 @@ export const productRouter = createTRPCRouter({
             projectId: z.string().min(1),
         }))
         .mutation(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const project = await ctx.db.project.findUnique({
+                where: {
+                    id: input.projectId,
+                    user: {
+                        clerkUserId: ctx.auth.userId
+                    }
+                }
+            });
+
+            if (!project) {
+                throw new Error("Project not found")
+            }
+
             const product = await ctx.db.product.create({
                 data: {
                     name: input.name,
@@ -20,8 +47,8 @@ export const productRouter = createTRPCRouter({
                     currency: input.currency,
                     minimumPrice: input.minimumPrice,
                     price: input.price,
-                    projectId: input.projectId,
-                }
+                    projectId: project.id,
+                },
             });
 
             return product
@@ -47,15 +74,81 @@ export const productRouter = createTRPCRouter({
 
     getAllProducts: publicProcedure
         .input(z.object({
-            projectId: z.string().min(1)
+            projectId: z.string().min(1),
+            page: z.number().min(0).default(0),
         }))
         .query(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
             const products = await ctx.db.product.findMany({
                 where: {
-                    projectId: input.projectId
-                }
+                    project: {
+                        id: input.projectId,
+                        user: {
+                            clerkUserId: ctx.auth.userId
+                        }
+                    }
+                },
+                skip: input.page * 10,
+                take: 10,
             });
 
             return products
+        }),
+
+    edit: publicProcedure
+        .input(editProductSchema)
+        .mutation(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const product = await ctx.db.product.update({
+                where: {
+                    id: input.productId,
+                    project: {
+                        id: input.projectId,
+                        user: {
+                            clerkUserId: ctx.auth.userId
+                        }
+                    }
+                },
+                data: {
+                    name: input.name,
+                    description: input.description,
+                    currency: input.currency,
+                    minimumPrice: input.minimumPrice,
+                    price: input.price,
+                }
+            });
+
+            return product
+        }),
+
+    delete: publicProcedure
+        .input(z.object({
+            productId: z.string().min(1),
+            projectId: z.string().min(1),
+        }))
+        .mutation(async ({ ctx, input }) => {
+            if (!ctx.auth.userId) {
+                throw new Error("User not authenticated");
+            }
+
+            const product = await ctx.db.product.delete({
+                where: {
+                    id: input.productId,
+                    project: {
+                        id: input.projectId,
+                        user: {
+                            clerkUserId: ctx.auth.userId
+                        }
+                    }
+                }
+            });
+
+            return product
         }),
 });

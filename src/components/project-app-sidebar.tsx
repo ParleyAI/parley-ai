@@ -91,7 +91,7 @@ export function ProjectAppSidebar({ ...props }: React.ComponentProps<typeof Side
             </SidebarHeader>
             <SidebarContent>
                 <ProjectNavMain items={data.navMain} />
-                <ProjectNavProject />
+                {/* <ProjectNavProject /> */}
             </SidebarContent>
             <SidebarFooter>
                 <NavUser />

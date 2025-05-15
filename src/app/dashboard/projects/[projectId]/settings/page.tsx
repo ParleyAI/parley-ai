@@ -1,10 +1,120 @@
+"use client"
+
+import { api } from "@/trpc/react"
+import { useParams } from "next/navigation"
+import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { Button } from "@/components/ui/button"
+import {
+    Form,
+    FormControl,
+    FormDescription,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { toast } from "sonner"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+
+const formSchema = z.object({
+    name: z.string().min(1, { message: "Name is required" }),
+    allowedSiteUrl: z
+        .string()
+        .url({ message: "Invalid URL" })
+        .refine((url) => url.startsWith("http://") || url.startsWith("https://"), {
+            message: "URL must start with http:// or https://",
+        }),
+})
+
 export default function SettingsPage() {
+    const params = useParams()
+    const projectQuery = api.project.getById.useQuery({
+        projectId: params.projectId as string,
+    })
+    const projectMutation = api.project.edit.useMutation()
+
+    const form = useForm<z.infer<typeof formSchema>>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            name: projectQuery.data?.name ?? "",
+            allowedSiteUrl: projectQuery.data?.allowedSiteUrl ?? "",
+        },
+    })
+
+    function onSubmit(values: z.infer<typeof formSchema>) {
+        projectMutation.mutate({
+            name: values.name,
+            allowedSiteUrl: values.allowedSiteUrl,
+            projectId: params.projectId as string,
+        }, {
+            onSuccess: () => {
+                toast.success("Project updated successfully")
+            },
+            onError: () => {
+                toast.error("Failed to update project")
+            },
+        })
+    }
+
     return (
-        <div className="flex flex-col gap-4">
-            <h1 className="text-2xl font-bold">Settings</h1>
-            <p className="text-muted-foreground">
-                This is the settings page for your project.
-            </p>
-        </div>
+        <main>
+            <h1 className="text-2xl font-bold mb-4">Settings</h1>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Project Settings</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                            <FormField
+                                control={form.control}
+                                name="name"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>
+                                            Project Name
+                                        </FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="Project Name" {...field} />
+                                        </FormControl>
+                                        <FormDescription>
+                                            This is the name of your project. It will be used to
+                                            identify your project in the dashboard.
+                                        </FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="allowedSiteUrl"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>
+                                            Allowed Site URL
+                                        </FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="Allowed Site URL" {...field} />
+                                        </FormControl>
+                                        <FormDescription>
+                                            This is the URL that will be allowed to access your product.
+                                        </FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <Button type="submit" className="w-full" disabled={projectMutation.isPending}>
+                                {projectMutation.isPending ? "Saving..." : "Save Changes"}
+                            </Button>
+                        </form>
+                    </Form>
+                </CardContent>
+            </Card>
+
+        </main>
     )
 }

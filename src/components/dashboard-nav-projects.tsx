@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/sidebar"
 import { api } from "@/trpc/react"
 import Link from "next/link"
+import DeleteProject from "./delete-project"
 
 export function DashboardNavProject() {
   const { isMobile } = useSidebar()
@@ -61,19 +62,19 @@ export function DashboardNavProject() {
                   side={isMobile ? "bottom" : "right"}
                   align={isMobile ? "end" : "start"}
                 >
-                  <DropdownMenuItem>
-                    <IconFolder />
-                    <span>Open</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <IconShare3 />
-                    <span>Share</span>
-                  </DropdownMenuItem>
+                  <Link href={`/dashboard/projects/${project.id}`} passHref>
+                    <DropdownMenuItem>
+                      <IconFolder />
+                      <span>Open</span>
+                    </DropdownMenuItem>
+                  </Link>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive">
-                    <IconTrash />
-                    <span>Delete</span>
-                  </DropdownMenuItem>
+                  <DeleteProject projectId={project.id}>
+                    <DropdownMenuItem variant="destructive" onSelect={(e) => e.preventDefault()}>
+                      <IconTrash />
+                      <span>Delete</span>
+                    </DropdownMenuItem>
+                  </DeleteProject>
                 </DropdownMenuContent>
               </DropdownMenu>
             </SidebarMenuItem>
