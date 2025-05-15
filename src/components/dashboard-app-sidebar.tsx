@@ -26,6 +26,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import Image from "next/image"
+import Link from "next/link"
 
 const data = {
   navMain: [
@@ -54,12 +56,12 @@ export function DashboardAppSidebar({ ...props }: React.ComponentProps<typeof Si
               asChild
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
-              <a href="#">
-                <IconInnerShadowTop className="!size-5" />
+              <Link href="/">
+                <Image src={"/logo.png"} alt="Logo" width={32} height={32} />
                 <span className="text-base font-semibold">
                   ParleyAI
                 </span>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

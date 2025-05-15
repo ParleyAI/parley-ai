@@ -24,6 +24,8 @@ import {
 import { ProjectNavMain } from "./project-nav-main"
 import { ProjectNavProject } from "./project-nav-projects"
 import { useParams } from "next/navigation"
+import Image from "next/image"
+import Link from "next/link"
 
 export function ProjectAppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     const params = useParams();
@@ -79,12 +81,12 @@ export function ProjectAppSidebar({ ...props }: React.ComponentProps<typeof Side
                             asChild
                             className="data-[slot=sidebar-menu-button]:!p-1.5"
                         >
-                            <a href="#">
-                                <IconInnerShadowTop className="!size-5" />
+                            <Link href="/">
+                                <Image src="/logo.png" alt="Logo" width={32} height={32} />
                                 <span className="text-base font-semibold">
                                     ParleyAI
                                 </span>
-                            </a>
+                            </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>

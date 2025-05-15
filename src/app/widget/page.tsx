@@ -140,12 +140,6 @@ export default function Page() {
         }
     }, [messagesQuery.data]);
 
-    // function handleClick() {
-    //     window.parent.postMessage({
-    //         message: "Hello from the iframe!",
-    //     }, "*") // Use "*" to allow all origins, or specify the origin of the parent window
-    // }
-
     if (!access) {
         return (
             <Card className="h-screen">
@@ -184,7 +178,7 @@ export default function Page() {
                         <div key={message.id} className={`flex items-start ${message.side === "user" ? "justify-end" : "space-x-4"}`}>
                             {message.side === "assistant" && (
                                 <Avatar className="size-6 mt-1.5">
-                                    <AvatarImage src="https://github.com/shadcn.png" />
+                                    <AvatarImage src="/logo.png" />
                                 </Avatar>
                             )}
                             <div className={`p-4 ${message.side === "user" ? "flex items-center gap-2" : ""} border rounded-lg shadow-sm`}>
