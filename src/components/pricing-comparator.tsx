@@ -4,46 +4,59 @@ import Link from 'next/link'
 
 const tableData = [
     {
-        feature: 'Feature 1',
-        free: true,
-        pro: true,
-        startup: true,
+        feature: 'Projects',
+        free: "1",
+        pro: "Unlimited",
     },
     {
-        feature: 'Feature 2',
-        free: true,
-        pro: true,
-        startup: true,
+        feature: 'Products',
+        free: "2",
+        pro: "Unlimited",
     },
     {
-        feature: 'Feature 3',
+        feature: 'Chats',
+        free: "100 Chats/mo",
+        pro: "Unlimited",
+    },
+    {
+        feature: 'Messages',
+        free: 'Unlimited',
+        pro: 'Unlimited',
+    },
+    {
+        feature: 'All Currencies',
+        free: true,
+        pro: true,
+    },
+    {
+        feature: 'All Languages',
+        free: true,
+        pro: true,
+    },
+    {
+        feature: 'Custom Profile',
         free: false,
         pro: true,
-        startup: true,
     },
     {
-        feature: 'Tokens',
-        free: '',
-        pro: '20 Users',
-        startup: 'Unlimited',
+        feature: 'Custom Greeting',
+        free: false,
+        pro: true,
     },
     {
-        feature: 'Video calls',
-        free: '',
-        pro: '12 Weeks',
-        startup: '56',
+        feature: 'Custom Widget Theme',
+        free: false,
+        pro: true,
     },
     {
-        feature: 'Support',
-        free: '',
-        pro: 'Secondes',
-        startup: 'Unlimited',
+        feature: 'View Chats',
+        free: false,
+        pro: true,
     },
     {
-        feature: 'Security',
-        free: '',
-        pro: '20 Users',
-        startup: 'Unlimited',
+        feature: 'View Messages',
+        free: false,
+        pro: true,
     },
 ]
 
@@ -63,7 +76,7 @@ export default function PricingComparator() {
                                         asChild
                                         variant="outline"
                                         size="sm">
-                                        <Link href="#">Get Started</Link>
+                                        <Link href="/dashboard">Get Started</Link>
                                     </Button>
                                 </th>
                                 <th className="bg-muted rounded-t-(--radius) space-y-3 px-4">
@@ -71,16 +84,7 @@ export default function PricingComparator() {
                                     <Button
                                         asChild
                                         size="sm">
-                                        <Link href="#">Get Started</Link>
-                                    </Button>
-                                </th>
-                                <th className="space-y-3">
-                                    <span className="block">Startup</span>
-                                    <Button
-                                        asChild
-                                        variant="outline"
-                                        size="sm">
-                                        <Link href="#">Get Started</Link>
+                                        <Link href="/dashboard">Get Started</Link>
                                     </Button>
                                 </th>
                             </tr>
@@ -90,75 +94,6 @@ export default function PricingComparator() {
                                 <td className="flex items-center gap-2 font-medium">
                                     <Cpu className="size-4" />
                                     <span>Features</span>
-                                </td>
-                                <td></td>
-                                <td className="bg-muted border-none px-4"></td>
-                                <td></td>
-                            </tr>
-                            {tableData.slice(-4).map((row, index) => (
-                                <tr
-                                    key={index}
-                                    className="*:border-b *:py-3">
-                                    <td className="text-muted-foreground">{row.feature}</td>
-                                    <td>
-                                        {row.free === true ? (
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="currentColor"
-                                                className="size-4">
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
-                                                    clipRule="evenodd"
-                                                />
-                                            </svg>
-                                        ) : (
-                                            row.free
-                                        )}
-                                    </td>
-                                    <td className="bg-muted border-none px-4">
-                                        <div className="-mb-3 border-b py-3">
-                                            {row.pro === true ? (
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    viewBox="0 0 24 24"
-                                                    fill="currentColor"
-                                                    className="size-4">
-                                                    <path
-                                                        fillRule="evenodd"
-                                                        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
-                                                        clipRule="evenodd"
-                                                    />
-                                                </svg>
-                                            ) : (
-                                                row.pro
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td>
-                                        {row.startup === true ? (
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="currentColor"
-                                                className="size-4">
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
-                                                    clipRule="evenodd"
-                                                />
-                                            </svg>
-                                        ) : (
-                                            row.startup
-                                        )}
-                                    </td>
-                                </tr>
-                            ))}
-                            <tr className="*:pb-3 *:pt-8">
-                                <td className="flex items-center gap-2 font-medium">
-                                    <Sparkles className="size-4" />
-                                    <span>AI Models</span>
                                 </td>
                                 <td></td>
                                 <td className="bg-muted border-none px-4"></td>
@@ -204,23 +139,6 @@ export default function PricingComparator() {
                                                 row.pro
                                             )}
                                         </div>
-                                    </td>
-                                    <td>
-                                        {row.startup === true ? (
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="currentColor"
-                                                className="size-4">
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
-                                                    clipRule="evenodd"
-                                                />
-                                            </svg>
-                                        ) : (
-                                            row.startup
-                                        )}
                                     </td>
                                 </tr>
                             ))}

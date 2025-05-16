@@ -1,14 +1,35 @@
+"use client"
+
 import { Button } from '@/components/ui/button'
 import { Check } from 'lucide-react'
 import Link from 'next/link'
+import { initWidget } from 'parleyai-nodejs-sdk'
+import { useState } from 'react'
 
 export default function Pricing() {
+    const [price, setPrice] = useState("")
+
+    function initNegotiate() {
+        initWidget({
+            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1ZjEyNzk1NS04NmE5LTQyN2QtOTBhMS05NzcwYmMzOTc1N2MiLCJpYXQiOjE3NDczODQwNjcsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.XeLdxbdVlFdhe3M1Q7CMxGa8PBE2clHZ1vbCejhLRwU",
+            onAccept: (data) => {
+                const message = data.data.price.toString()
+                setPrice(message)
+            },
+            onMessage: (data) => {
+                console.log("Message received:", data.message);
+            }
+        })
+    }
+
     return (
         <section className="py-16 md:py-32">
             <div className="mx-auto max-w-5xl px-6">
                 <div className="mx-auto max-w-2xl space-y-6 text-center">
                     <h1 className="text-center text-4xl font-semibold lg:text-5xl">Pricing that Scales with You</h1>
-                    <p>Gemini is evolving to be more than just the models. It supports an entire to the APIs and platforms helping developers and businesses innovate.</p>
+                    <p>
+                        We offer a variety of pricing plans to suit your needs. Whether you&apos;re a small business or a large enterprise, we have a plan that fits your budget and requirements.
+                    </p>
                 </div>
 
                 <div className="mt-8 grid gap-6 md:mt-20 md:grid-cols-5 md:gap-0">
@@ -17,20 +38,26 @@ export default function Pricing() {
                             <div>
                                 <h2 className="font-medium">Free</h2>
                                 <span className="my-3 block text-2xl font-semibold">$0 / mo</span>
-                                <p className="text-muted-foreground text-sm">Per editor</p>
                             </div>
 
                             <Button
                                 asChild
                                 variant="outline"
                                 className="w-full">
-                                <Link href="">Get Started</Link>
+                                <Link href="/dashboard">Get Started</Link>
                             </Button>
 
                             <hr className="border-dashed" />
 
                             <ul className="list-outside space-y-3 text-sm">
-                                {['Basic Analytics Dashboard', '5GB Cloud Storage', 'Email and Chat Support'].map((item, index) => (
+                                {[
+                                    "1 Project",
+                                    "2 Products",
+                                    "Unlimited Chats",
+                                    "Unlimited Messages",
+                                    "All Currencies",
+                                    "All Languages",
+                                ].map((item, index) => (
                                     <li
                                         key={index}
                                         className="flex items-center gap-2">
@@ -47,14 +74,15 @@ export default function Pricing() {
                             <div className="space-y-4">
                                 <div>
                                     <h2 className="font-medium">Pro</h2>
-                                    <span className="my-3 block text-2xl font-semibold">$19 / mo</span>
-                                    <p className="text-muted-foreground text-sm">Per editor</p>
+                                    <span className="my-3 block text-2xl font-semibold">{price ? `${price} / mo` : "$30/mo"}</span>
                                 </div>
 
                                 <Button
-                                    asChild
+                                    onClick={initNegotiate}
                                     className="w-full">
-                                    <Link href="">Get Started</Link>
+                                    <p>
+                                        {!price ? "Start Negotiation" : "Get Started"}
+                                    </p>
                                 </Button>
                             </div>
 
@@ -62,7 +90,16 @@ export default function Pricing() {
                                 <div className="text-sm font-medium">Everything in free plus :</div>
 
                                 <ul className="mt-4 list-outside space-y-3 text-sm">
-                                    {['Everything in Free Plan', '5GB Cloud Storage', 'Email and Chat Support', 'Access to Community Forum', 'Single User Access', 'Access to Basic Templates', 'Mobile App Access', '1 Custom Report Per Month', 'Monthly Product Updates', 'Standard Security Features'].map((item, index) => (
+                                    {[
+                                        'Everything in Free Plan',
+                                        'Unlimited Projects',
+                                        'Unlimited Products',
+                                        "Custom Profile",
+                                        "Custom Greeting",
+                                        "Custom Widget Theme",
+                                        "View Chats",
+                                        "View Messages",
+                                    ].map((item, index) => (
                                         <li
                                             key={index}
                                             className="flex items-center gap-2">

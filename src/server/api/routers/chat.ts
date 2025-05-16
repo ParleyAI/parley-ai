@@ -100,6 +100,8 @@ export const chatRouter = createTRPCRouter({
                 }
             })
 
+            const userDate = new Date()
+
             const responseFormat = z.object({
                 message: z.string(),
                 negotiation: z.object({
@@ -131,17 +133,21 @@ export const chatRouter = createTRPCRouter({
                 }
             }
 
+            const assistantDate = new Date()
+
             await ctx.db.message.createMany({
                 data: [
                     {
                         chatId: input.chatId,
                         content: input.message,
-                        side: "user"
+                        side: "user",
+                        createdAt: userDate
                     },
                     {
                         chatId: input.chatId,
                         content: assistantMessage.message,
-                        side: "assistant"
+                        side: "assistant",
+                        createdAt: assistantDate
                     }
                 ]
             })

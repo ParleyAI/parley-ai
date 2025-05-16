@@ -3,12 +3,12 @@ import { Logo } from '@/components/logo'
 import { Activity, Map as MapIcon, MessageCircle } from 'lucide-react'
 import DottedMap from 'dotted-map'
 import { Area, AreaChart, CartesianGrid } from 'recharts'
-import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+import { type ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import Image from 'next/image'
 
 export default function FeaturesSection() {
     return (
-        <section className="px-4 py-16 md:py-32">
+        <section className="px-4 py-16 md:py-32" id="features">
             <div className="mx-auto grid max-w-5xl border md:grid-cols-2">
                 <div>
                     <div className="p-6 sm:p-12">
@@ -81,18 +81,18 @@ export default function FeaturesSection() {
                 </div>
                 <div className="col-span-full border-y p-12">
                     <p className="text-center text-4xl font-semibold lg:text-7xl">
-                        Win more sales for your products
+                        <span className="text-primary">Parley</span> is the best way to win deals and sales
                     </p>
                 </div>
                 <div className="relative col-span-full">
                     <div className="absolute z-10 max-w-lg px-6 pr-12 pt-6 md:px-12 md:pt-12">
                         <span className="text-muted-foreground flex items-center gap-2">
                             <Activity className="size-4" />
-                            Activity feed
+                            Win deals and sales
                         </span>
 
                         <p className="my-8 text-2xl font-semibold">
-                            Monitor your application's activity in real-time. <span className="text-muted-foreground"> Instantly identify and resolve issues.</span>
+                            Imagine a world where you can win more sales for your products.
                         </p>
                     </div>
                     <MonitoringChart />
@@ -132,23 +132,23 @@ const Map = () => {
 }
 
 const chartConfig = {
-    desktop: {
-        label: 'Desktop',
+    sales: {
+        label: 'With Parley',
         color: '#2563eb',
     },
-    mobile: {
-        label: 'Mobile',
-        color: '#60a5fa',
-    },
+    noSales: {
+        label: 'Without Parley',
+        color: '#64748b',
+    }
 } satisfies ChartConfig
 
 const chartData = [
-    { month: 'May', desktop: 56, mobile: 224 },
-    { month: 'June', desktop: 56, mobile: 224 },
-    { month: 'January', desktop: 126, mobile: 252 },
-    { month: 'February', desktop: 205, mobile: 410 },
-    { month: 'March', desktop: 200, mobile: 126 },
-    { month: 'April', desktop: 400, mobile: 800 },
+    { month: 'May', sales: 1, noSales: 1 },
+    { month: 'June', sales: 14, noSales: 5 },
+    { month: 'January', sales: 57, noSales: 14 },
+    { month: 'February', sales: 108, noSales: 23 },
+    { month: 'March', sales: 198, noSales: 31 },
+    { month: 'April', sales: 257, noSales: 47 },
 ]
 
 const MonitoringChart = () => {
@@ -207,22 +207,24 @@ const MonitoringChart = () => {
                 />
                 <Area
                     strokeWidth={2}
-                    dataKey="mobile"
+                    dataKey="noSales"
                     type="stepBefore"
-                    fill="url(#fillMobile)"
+                    fill="url(#fillDesktop)"
+                    className='stroke-primary'
                     fillOpacity={0.1}
-                    stroke="var(--color-mobile)"
+                    stroke="var(--color-noSales)"
                     stackId="a"
                 />
                 <Area
                     strokeWidth={2}
-                    dataKey="desktop"
+                    dataKey="sales"
                     type="stepBefore"
-                    fill="url(#fillDesktop)"
+                    fill="url(#fillMobile)"
                     fillOpacity={0.1}
-                    stroke="var(--color-desktop)"
+                    stroke="var(--color-sales)"
                     stackId="a"
                 />
+                <ChartLegend content={<ChartLegendContent />} className='mt-2' />
             </AreaChart>
         </ChartContainer>
     )
