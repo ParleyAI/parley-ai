@@ -68,7 +68,7 @@ export default function HeroSection() {
                             }}
                             className="absolute inset-0 -z-20">
                             <Image
-                                src="https://ik.imagekit.io/lrigu76hy/tailark/night-background.jpg?updatedAt=1745733451120"
+                                src="/hero-image.webp"
                                 alt="background"
                                 className="absolute inset-x-0 top-56 -z-20 hidden lg:top-32 dark:block"
                                 width="3276"
@@ -103,7 +103,7 @@ export default function HeroSection() {
                                     speedSegment={0.3}
                                     as="h1"
                                     className="mt-8 text-balance text-6xl md:text-7xl lg:mt-16 xl:text-[5.25rem]">
-                                    Modern Solutions for Customer Engagement
+                                    Win More Sales with AI Powered Negotiation
                                 </TextEffect>
                                 <TextEffect
                                     per="line"
@@ -112,7 +112,7 @@ export default function HeroSection() {
                                     delay={0.5}
                                     as="p"
                                     className="mx-auto mt-8 max-w-2xl text-balance text-lg">
-                                    Highly customizable components for building modern websites and applications that look and feel the way you mean it.
+                                    ParleyAI is a powerfull negotiation tool that helps you and your customer to deal with the price, and gain more sales.
                                 </TextEffect>
 
                                 <AnimatedGroup
@@ -136,7 +136,9 @@ export default function HeroSection() {
                                             size="lg"
                                             className="rounded-xl px-5 text-base">
                                             <Link href="#link">
-                                                <span className="text-nowrap">Start Building</span>
+                                                <span className="text-nowrap">
+                                                    Get started for free
+                                                </span>
                                             </Link>
                                         </Button>
                                     </div>
@@ -147,7 +149,7 @@ export default function HeroSection() {
                                         variant="ghost"
                                         className="h-10.5 rounded-xl px-5">
                                         <Link href="#link">
-                                            <span className="text-nowrap">Request a demo</span>
+                                            <span className="text-nowrap">View demo video</span>
                                         </Link>
                                     </Button>
                                 </AnimatedGroup>

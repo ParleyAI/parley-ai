@@ -38,8 +38,8 @@ const editProductSchema = z.object({
     name: z.string().min(1),
     description: z.string().min(1),
     currency: z.string().min(1),
-    minimumPrice: z.number().min(0),
-    price: z.number().min(0),
+    minimumPrice: z.string().min(1),
+    price: z.string().min(1),
 })
 
 export default function EditProduct({
@@ -57,19 +57,19 @@ export default function EditProduct({
         defaultValues: {
             currency: product.currency,
             description: product.description,
-            minimumPrice: product.minimumPrice,
+            minimumPrice: product.minimumPrice.toString(),
             name: product.name,
-            price: product.price,
+            price: product.price.toString(),
             productId: product.id,
         },
     })
 
     function onSubmit(values: z.infer<typeof editProductSchema>) {
-        console.log(values)
-
         productMutation.mutate({
             ...values,
-            projectId: product.projectId
+            projectId: product.projectId,
+            minimumPrice: parseFloat(values.minimumPrice),
+            price: parseFloat(values.price),
         }, {
             onSuccess: () => {
                 setOpen(false)

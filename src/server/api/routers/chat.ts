@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
-import fs from "node:fs"
 import { zodResponseFormat } from "openai/helpers/zod";
+import { chatInstruction } from "@/lib/chatInstruction";
 
 export const chatRouter = createTRPCRouter({
     createChat: publicProcedure
@@ -16,7 +16,17 @@ export const chatRouter = createTRPCRouter({
                 }
             })
 
-            const instruction = fs.readFileSync("./instruction.md", "utf-8")
+            const product = await ctx.db.product.findUnique({
+                where: {
+                    id: input.productId
+                }
+            })
+
+            if (!product) {
+                throw new Error("Product not found")
+            }
+
+            const instruction = chatInstruction(product)
 
             await ctx.db.message.createMany({
                 data: [
@@ -72,7 +82,7 @@ export const chatRouter = createTRPCRouter({
                 throw new Error("Messages not found")
             }
 
-            return messages.slice(1)
+            return messages.filter((m) => m.side !== "system")
         }),
 
     addMessage: publicProcedure
