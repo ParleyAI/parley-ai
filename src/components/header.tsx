@@ -8,9 +8,9 @@ import { cn } from '@/lib/utils'
 
 const menuItems = [
     { name: 'Features', href: '/#features' },
-    { name: 'Solution', href: '#link' },
     { name: 'Pricing', href: '/pricing' },
-    { name: 'About', href: '#link' },
+    { name: 'About', href: '/about' },
+    { name: 'Blog', href: '/blog' },
 ]
 
 export const HeroHeader = () => {

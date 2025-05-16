@@ -11,21 +11,6 @@ import CallToAction from "@/components/call-to-action";
 import FooterSection from "@/components/footer";
 
 export default function Home() {
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    initWidget({
-      token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1ZjEyNzk1NS04NmE5LTQyN2QtOTBhMS05NzcwYmMzOTc1N2MiLCJpYXQiOjE3NDczODQwNjcsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.XeLdxbdVlFdhe3M1Q7CMxGa8PBE2clHZ1vbCejhLRwU",
-      onAccept: (data) => {
-        const message = data.data.price.toString()
-        setText(message)
-      },
-      onMessage: (data) => {
-        console.log("Message received:", data.message);
-      }
-    })
-  }, []);
-
   return (
     <>
       <HeroSection />

@@ -11,6 +11,8 @@ import CallToAction from "@/components/call-to-action";
 import FooterSection from "@/components/footer";
 import { HeroHeader } from "@/components/header";
 import Pricing from "@/components/pricing";
+import PricingComparator from "@/components/pricing-comparator";
+import FAQsThree from "@/components/faqs-3";
 
 export default function Home() {
     const [text, setText] = useState("");
@@ -32,6 +34,9 @@ export default function Home() {
         <>
             <HeroHeader />
             <Pricing />
+            <PricingComparator />
+            <FAQsThree />
+            <FooterSection />
         </>
     );
 }
