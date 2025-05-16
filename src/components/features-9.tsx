@@ -4,6 +4,7 @@ import { Activity, Map as MapIcon, MessageCircle } from 'lucide-react'
 import DottedMap from 'dotted-map'
 import { Area, AreaChart, CartesianGrid } from 'recharts'
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+import Image from 'next/image'
 
 export default function FeaturesSection() {
     return (
@@ -13,10 +14,12 @@ export default function FeaturesSection() {
                     <div className="p-6 sm:p-12">
                         <span className="text-muted-foreground flex items-center gap-2">
                             <MapIcon className="size-4" />
-                            Real time location tracking
+                            Get more sales around the world
                         </span>
 
-                        <p className="mt-8 text-2xl font-semibold">Advanced tracking system, Instantly locate all your assets.</p>
+                        <p className="mt-8 text-2xl font-semibold">
+                            Advance AI that follow your business and customers, supporting other currencies and languages.
+                        </p>
                     </div>
 
                     <div
@@ -24,7 +27,7 @@ export default function FeaturesSection() {
                         className="relative">
                         <div className="absolute inset-0 z-10 m-auto size-fit">
                             <div className="rounded-(--radius) bg-background z-1 dark:bg-muted relative flex size-fit w-fit items-center gap-2 border px-3 py-1 text-xs font-medium shadow-md shadow-zinc-950/5">
-                                <span className="text-lg">🇨🇩</span> Last connection from DR Congo
+                                <span className="text-lg">🇯🇵</span> New sales from Japan
                             </div>
                             <div className="rounded-(--radius) bg-background absolute inset-2 -bottom-2 mx-auto border px-3 py-4 text-xs font-medium shadow-md shadow-zinc-950/5 dark:bg-zinc-900"></div>
                         </div>
@@ -39,7 +42,7 @@ export default function FeaturesSection() {
                     <div className="relative z-10">
                         <span className="text-muted-foreground flex items-center gap-2">
                             <MessageCircle className="size-4" />
-                            Email and web support
+                            AI that follow your business and customers
                         </span>
 
                         <p className="my-8 text-2xl font-semibold">Reach out via email or web for any assistance you need.</p>
@@ -50,21 +53,36 @@ export default function FeaturesSection() {
                         <div>
                             <div className="flex items-center gap-2">
                                 <span className="flex size-5 rounded-full border">
-                                    <Logo className="m-auto size-3" />
+                                    <Image src="/logo.png" alt="logo" width={24} height={24} className="rounded-full" />
                                 </span>
-                                <span className="text-muted-foreground text-xs">Sat 22 Feb</span>
                             </div>
-                            <div className="rounded-(--radius) bg-background mt-1.5 w-3/5 border p-3 text-xs">Hey, I'm having trouble with my account.</div>
+                            <div className="rounded-(--radius) bg-background mt-1.5 w-3/5 border p-3 text-xs">
+                                Hey, does 50$ sound a good price for you?
+                            </div>
                         </div>
 
                         <div>
-                            <div className="rounded-(--radius) mb-1 ml-auto w-3/5 bg-blue-600 p-3 text-xs text-white">Molestiae numquam debitis et ullam distinctio provident nobis repudiandae deleniti necessitatibus.</div>
-                            <span className="text-muted-foreground block text-right text-xs">Now</span>
+                            <div className="rounded-(--radius) mb-1 ml-auto w-3/5 bg-blue-600 p-3 text-xs text-white">
+                                What about 40$?, i can do 40$ only.
+                            </div>
+                        </div>
+
+                        <div>
+                            <div className="flex items-center gap-2">
+                                <span className="flex size-5 rounded-full border">
+                                    <Image src="/logo.png" alt="logo" width={24} height={24} className="rounded-full" />
+                                </span>
+                            </div>
+                            <div className="rounded-(--radius) bg-background mt-1.5 w-3/5 border p-3 text-xs">
+                                Alright then, sound a good deal.
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div className="col-span-full border-y p-12">
-                    <p className="text-center text-4xl font-semibold lg:text-7xl">99.99% Uptime</p>
+                    <p className="text-center text-4xl font-semibold lg:text-7xl">
+                        Win more sales for your products
+                    </p>
                 </div>
                 <div className="relative col-span-full">
                     <div className="absolute z-10 max-w-lg px-6 pr-12 pt-6 md:px-12 md:pt-12">
