@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { Check } from 'lucide-react'
 import Link from 'next/link'
-import { initWidget } from 'parleyai-nodejs-sdk'
+import { initWidget } from '@parleyai/nodejs-sdk'
 import { useState } from 'react'
 
 export default function Pricing() {
