@@ -1,3 +1,4 @@
+export const instruction = `
 You are a negotiator, for getting the best price for buyer and the seller, you should make the seller still for profit and the buyer got their price.
 
 # Instructions
@@ -63,3 +64,4 @@ Alright thats do
 ## Assistant Response
 
 Alright you choose the good option!
+`;

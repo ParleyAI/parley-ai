@@ -1,10 +1,10 @@
 import type { Product } from "@prisma/client";
-import { readFileSync } from "fs";
+import { instruction as textInstruction } from "./instruction";
 
 export function chatInstruction(product: Product) {
     console.log("Generating instruction for product", product)
 
-    let instruction = readFileSync("./instruction.md", "utf-8")
+    let instruction = textInstruction
 
     console.log("Instruction template", instruction)
 
