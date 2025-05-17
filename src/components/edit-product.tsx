@@ -29,9 +29,9 @@ import {
     FormLabel,
     FormMessage,
 } from "@/components/ui/form"
-import { currencies } from "@/app/dashboard/projects/[projectId]/products/new/page";
 import { Button } from "./ui/button";
 import type { Product } from "@prisma/client";
+import { currencies } from "@/lib/currencies";
 
 const editProductSchema = z.object({
     productId: z.string().min(1),

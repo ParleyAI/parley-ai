@@ -24,6 +24,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { currencies } from "@/lib/currencies"
 
 const formSchema = z.object({
     name: z.string()
@@ -37,43 +38,6 @@ const formSchema = z.object({
     price: z.string()
         .min(1, { message: "Price is required" }),
 })
-
-export const currencies = [
-    { value: "AED", label: "AED - United Arab Emirates Dirham" },
-    { value: "AUD", label: "AUD - Australian Dollar" },
-    { value: "BHD", label: "BHD - Bahraini Dinar" },
-    { value: "BRL", label: "BRL - Brazilian Real" },
-    { value: "CAD", label: "CAD - Canadian Dollar" },
-    { value: "CHF", label: "CHF - Swiss Franc" },
-    { value: "CNY", label: "CNY - Chinese Yuan" },
-    { value: "DZD", label: "DZD - Algerian Dinar" },
-    { value: "EUR", label: "EUR - Euro" },
-    { value: "GBP", label: "GBP - British Pound" },
-    { value: "HKD", label: "HKD - Hong Kong Dollar" },
-    { value: "IDR", label: "IDR - Indonesian Rupiah" },
-    { value: "INR", label: "INR - Indian Rupee" },
-    { value: "JOD", label: "JOD - Jordanian Dinar" },
-    { value: "JPY", label: "JPY - Japanese Yen" },
-    { value: "KWD", label: "KWD - Kuwaiti Dinar" },
-    { value: "MAD", label: "MAD - Moroccan Dirham" },
-    { value: "MXN", label: "MXN - Mexican Peso" },
-    { value: "MYR", label: "MYR - Malaysian Ringgit" },
-    { value: "NOK", label: "NOK - Norwegian Krone" },
-    { value: "NZD", label: "NZD - New Zealand Dollar" },
-    { value: "OMR", label: "OMR - Omani Rial" },
-    { value: "PHP", label: "PHP - Philippine Peso" },
-    { value: "PLN", label: "PLN - Polish Zloty" },
-    { value: "QAR", label: "QAR - Qatari Rial" },
-    { value: "RUB", label: "RUB - Russian Ruble" },
-    { value: "SAR", label: "SAR - Saudi Riyal" },
-    { value: "SEK", label: "SEK - Swedish Krona" },
-    { value: "SGD", label: "SGD - Singapore Dollar" },
-    { value: "THB", label: "THB - Thai Baht" },
-    { value: "TND", label: "TND - Tunisian Dinar" },
-    { value: "TRY", label: "TRY - Turkish Lira" },
-    { value: "USD", label: "USD - US Dollar" },
-    { value: "ZAR", label: "ZAR - South African Rand" },
-]
 
 export default function NewProductPage() {
     const productMutation = api.product.createProduct.useMutation()

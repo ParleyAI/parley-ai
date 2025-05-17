@@ -9,7 +9,7 @@ import { api } from "@/trpc/react"
 import type { Message } from "@prisma/client"
 import { AvatarImage } from "@radix-ui/react-avatar"
 import { useSearchParams } from "next/navigation"
-import { useEffect, useRef, useState } from "react"
+import { Suspense, useEffect, useRef, useState } from "react"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
@@ -28,7 +28,7 @@ const formSchema = z.object({
         }),
 })
 
-export default function Page() {
+function Page() {
     const [access, setAccess] = useState(true)
 
     const [currentChatId, setCurrentChatId] = useState<string | null>(null)
@@ -222,5 +222,13 @@ export default function Page() {
                 </p>
             </CardFooter>
         </Card>
+    )
+}
+
+export default function WidgetPage() {
+    return (
+        <Suspense>
+            <Page />
+        </Suspense>
     )
 }
