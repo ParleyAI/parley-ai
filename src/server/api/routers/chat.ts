@@ -28,8 +28,6 @@ export const chatRouter = createTRPCRouter({
 
             const instruction = chatInstruction(product)
 
-            console.log(instruction)
-
             await ctx.db.message.createMany({
                 data: [
                     {
