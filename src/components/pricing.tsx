@@ -11,7 +11,7 @@ export default function Pricing() {
 
     function initNegotiate() {
         initWidget({
-            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1ZjEyNzk1NS04NmE5LTQyN2QtOTBhMS05NzcwYmMzOTc1N2MiLCJpYXQiOjE3NDczODQwNjcsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.XeLdxbdVlFdhe3M1Q7CMxGa8PBE2clHZ1vbCejhLRwU",
+            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI0OTVjOWQwNy01NzQ5LTQ5NzItYjE1Mi01OTYyYjA1ODQ1MzIiLCJpYXQiOjE3NDc1MDExNTQsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.Wn9ry8Udxu9PStQ5-SqLgElzZa0zYk4LPVE84ZbKRCk",
             onAccept: (data) => {
                 const message = data.data.price.toString()
                 setPrice(message)
