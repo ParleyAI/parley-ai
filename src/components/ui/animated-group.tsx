@@ -1,6 +1,6 @@
 'use client';
-import { ReactNode } from 'react';
-import { motion, Variants } from 'motion/react';
+import { type JSX, type ReactNode } from 'react';
+import { motion, type Variants } from 'motion/react';
 import React from 'react';
 
 export type PresetType =
@@ -112,8 +112,8 @@ function AnimatedGroup({
     item: addDefaultVariants(preset ? presetVariants[preset] : {}),
     container: addDefaultVariants(defaultContainerVariants),
   };
-  const containerVariants = variants?.container || selectedVariants.container;
-  const itemVariants = variants?.item || selectedVariants.item;
+  const containerVariants = variants?.container ?? selectedVariants.container;
+  const itemVariants = variants?.item ?? selectedVariants.item;
 
   const MotionComponent = React.useMemo(
     () => motion.create(as as keyof JSX.IntrinsicElements),

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { Cpu, Sparkles } from 'lucide-react'
+import { Cpu } from 'lucide-react'
 import Link from 'next/link'
 
 const tableData = [

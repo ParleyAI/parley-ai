@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function TestimonialsSection() {
     return (
         <section className="py-16 md:py-32">
@@ -9,7 +11,7 @@ export default function TestimonialsSection() {
                         </p>
 
                         <div className="mt-12 flex items-center gap-6">
-                            <img className="h-7 w-fit" src="/logo-long.png" alt="Parley Logo" height="20" width="auto" />
+                            <Image className="h-7 w-fit" src="/logo-long.png" alt="Parley Logo" height="20" width={"50"} />
                             <div className="space-y-1 border-l pl-6">
                                 <cite className="font-medium">
                                     Stevan, Founder

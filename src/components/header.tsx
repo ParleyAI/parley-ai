@@ -81,7 +81,7 @@ export const HeroHeader = () => {
                                 </ul>
                             </div>
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                                <Button
+                                {/* <Button
                                     variant="outline"
                                     size="sm"
                                     onClick={() => clerk.openSignIn()}
@@ -93,15 +93,22 @@ export const HeroHeader = () => {
                                     onClick={() => clerk.openSignUp()}
                                     className={cn(isScrolled && 'lg:hidden')}>
                                     <span>Sign Up</span>
-                                </Button>
+                                </Button> */}
                                 <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => clerk.openWaitlist()}
+                                    className={""}>
+                                    <span>Join Waitlist</span>
+                                </Button>
+                                {/* <Button
                                     asChild
                                     size="sm"
                                     className={cn(isScrolled ? 'lg:inline-flex' : 'hidden')}>
                                     <Link href="/dashboard">
                                         <span>Get Started</span>
                                     </Link>
-                                </Button>
+                                </Button> */}
                             </div>
                         </div>
                     </div>

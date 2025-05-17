@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { cn } from '../lib/utils'
 
-export const Logo = ({ className, uniColor }: { className?: string; uniColor?: boolean }) => {
+export const Logo = ({ className }: { className?: string; uniColor?: boolean }) => {
     return (
         <div className="flex items-center space-x-2">
             <Image
@@ -18,7 +18,7 @@ export const Logo = ({ className, uniColor }: { className?: string; uniColor?: b
     )
 }
 
-export const LogoIcon = ({ className, uniColor }: { className?: string; uniColor?: boolean }) => {
+export const LogoIcon = ({ className }: { className?: string; uniColor?: boolean }) => {
     return (
         <Image
             src="/logo.png"

@@ -12,6 +12,14 @@ const config = {
             {
                 protocol: 'https',
                 hostname: 'ik.imagekit.io',
+            },
+            {
+                protocol: 'https',
+                hostname: 'images.unsplash.com'
+            },
+            {
+                protocol: 'https',
+                hostname: 'html.tailus.io'
             }
         ]
     },

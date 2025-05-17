@@ -2,8 +2,6 @@ import { Logo } from '@/components/logo'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { cn } from '@/lib/utils'
-import { ChevronsUpDown } from 'lucide-react'
 import Link from 'next/link'
 
 const links = [
@@ -12,32 +10,28 @@ const links = [
         items: [
             {
                 title: 'Features',
-                href: '#',
+                href: '/#features',
             },
             {
                 title: 'Solution',
-                href: '#',
-            },
-            {
-                title: 'Customers',
-                href: '#',
+                href: '/#solution',
             },
             {
                 title: 'Pricing',
-                href: '#',
+                href: '/pricing',
             },
             {
                 title: 'Help',
-                href: '#',
+                href: '/docs',
             },
             {
                 title: 'About',
-                href: '#',
+                href: '/about',
             },
         ],
     },
     {
-        group: 'Solution',
+        group: 'Usecases',
         items: [
             {
                 title: 'Startup',
@@ -74,28 +68,28 @@ const links = [
         items: [
             {
                 title: 'About',
-                href: '#',
+                href: '/about',
             },
-            {
-                title: 'Careers',
-                href: '#',
-            },
+            // {
+            //     title: 'Careers',
+            //     href: '/careers',
+            // },
             {
                 title: 'Blog',
-                href: '#',
+                href: '/blog',
             },
-            {
-                title: 'Press',
-                href: '#',
-            },
-            {
-                title: 'Contact',
-                href: '#',
-            },
-            {
-                title: 'Help',
-                href: '#',
-            },
+            // {
+            //     title: 'Press',
+            //     href: '#',
+            // },
+            // {
+            //     title: 'Contact',
+            //     href: '#',
+            // },
+            // {
+            //     title: 'Help',
+            //     href: '#',
+            // },
         ],
     },
     {
@@ -279,33 +273,12 @@ export default function FooterSection() {
                                 />
                                 <Button size="sm">Submit</Button>
                             </div>
-                            <span className="text-muted-foreground block text-sm">Don't miss any update!</span>
+                            <span className="text-muted-foreground block text-sm">Don&apos;t miss any update!</span>
                         </div>
                     </form>
                 </div>
                 <div className="mt-12 flex flex-wrap items-end justify-between gap-6 border-t py-6">
-                    <small className="text-muted-foreground order-last block text-center text-sm md:order-first">© {new Date().getFullYear()} Tailark, All rights reserved</small>
-                    <form action="">
-                        <div className="relative">
-                            <ChevronsUpDown
-                                className="pointer-events-none absolute inset-y-0 right-2 my-auto opacity-75"
-                                size="0.75rem"
-                            />
-                            <select
-                                className={cn(
-                                    'border-input file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground shadow-xs flex h-9 w-full min-w-32 appearance-none rounded-md border bg-transparent px-3 py-1 text-base outline-none transition-[color,box-shadow] file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
-                                    'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-                                    'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive'
-                                )}
-                                name="language">
-                                <option value="1">English</option>
-                                <option value="2">Espanol</option>
-                                <option value="3">Français</option>
-                                <option value="4">Swahili</option>
-                                <option value="5">Lingala</option>
-                            </select>
-                        </div>
-                    </form>
+                    <small className="text-muted-foreground order-last block text-center text-sm md:order-first">© {new Date().getFullYear()} ParleyAI, All rights reserved</small>
                 </div>
             </div>
         </footer>

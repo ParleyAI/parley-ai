@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { initWidget } from "parleyai-nodejs-sdk";
 import HeroSection from "@/components/hero-section";
 import FeaturesSection from "@/components/features-9";
 import ContentSection from "@/components/content-2";
