@@ -27,8 +27,8 @@ importers:
         specifier: ^5.0.1
         version: 5.0.1(react-hook-form@7.56.3(react@19.1.0))
       '@parleyai/nodejs-sdk':
-        specifier: ^0.0.1
-        version: 0.0.1
+        specifier: ^0.0.2
+        version: 0.0.2
       '@prisma/client':
         specifier: ^6.5.0
         version: 6.7.0(prisma@6.7.0(typescript@5.8.3))(typescript@5.8.3)
@@ -727,8 +727,8 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@parleyai/nodejs-sdk@0.0.1':
-    resolution: {integrity: sha512-CqvzfCQnbBAZFzqJ+YGpljHPPeV1WRxSMUpS0KJHfbw0K0hSC/aqqIaCcq2lR07s94GqCrEXTPABOl2Qr778DQ==}
+  '@parleyai/nodejs-sdk@0.0.2':
+    resolution: {integrity: sha512-OHkx1eiWP1LQ6VDuCHOXNEG8kV/pLq4s01qVn8CC9Vl02DW+X8e/m0QiXjGN9WL56sm8VNf4uYDGlk+GeeUFRw==}
 
   '@prisma/client@6.7.0':
     resolution: {integrity: sha512-+k61zZn1XHjbZul8q6TdQLpuI/cvyfil87zqK2zpreNIXyXtpUv3+H/oM69hcsFcZXaokHJIzPAt5Z8C8eK2QA==}
@@ -3917,7 +3917,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@parleyai/nodejs-sdk@0.0.1': {}
+  '@parleyai/nodejs-sdk@0.0.2': {}
 
   '@prisma/client@6.7.0(prisma@6.7.0(typescript@5.8.3))(typescript@5.8.3)':
     optionalDependencies:
