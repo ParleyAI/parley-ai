@@ -10,12 +10,6 @@ export const chatRouter = createTRPCRouter({
             productId: z.string().min(1)
         }))
         .mutation(async ({ ctx, input }) => {
-            const chat = await ctx.db.chat.create({
-                data: {
-                    productId: input.productId
-                }
-            })
-
             const product = await ctx.db.product.findUnique({
                 where: {
                     id: input.productId
@@ -26,7 +20,15 @@ export const chatRouter = createTRPCRouter({
                 throw new Error("Product not found")
             }
 
+            const chat = await ctx.db.chat.create({
+                data: {
+                    productId: input.productId
+                }
+            })
+
             const instruction = chatInstruction(product)
+
+            console.log(instruction)
 
             await ctx.db.message.createMany({
                 data: [
