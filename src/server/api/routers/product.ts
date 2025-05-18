@@ -62,6 +62,13 @@ export const productRouter = createTRPCRouter({
             const product = await ctx.db.product.findUnique({
                 where: {
                     id: input.productId
+                },
+                include: {
+                    project: {
+                        select: {
+                            allowedSiteUrl: true,
+                        }
+                    }
                 }
             });
 

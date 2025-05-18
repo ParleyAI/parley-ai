@@ -44,11 +44,6 @@ function Page() {
     }, {
         enabled: !!currentProductId,
     })
-    const projectQuery = api.project.getById.useQuery({
-        projectId: productQuery.data?.projectId ?? ""
-    }, {
-        enabled: !!productQuery.data?.projectId,
-    })
     const messagesQuery = api.chat.getMessages.useQuery({
         chatId: currentChatId!
     }, {
@@ -82,8 +77,8 @@ function Page() {
             };
 
             if (
-                window.parent.origin === projectQuery.data?.allowedSiteUrl &&
-                document.referrer.startsWith(projectQuery.data?.allowedSiteUrl) &&
+                window.parent.origin === productQuery.data?.project.allowedSiteUrl &&
+                document.referrer.startsWith(productQuery.data?.project.allowedSiteUrl) &&
                 res.productId === productQuery.data?.id
             ) {
                 const chat = await chatMutation.mutateAsync({
@@ -96,11 +91,11 @@ function Page() {
             }
         }
 
-        if (currentProductId && productQuery.data && !currentChatId && projectQuery.data) {
+        if (currentProductId && productQuery.data && !currentChatId) {
             void process();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [productQuery.data, currentProductId, currentChatId, projectQuery.data]);
+    }, [productQuery.data, currentProductId, currentChatId]);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -129,7 +124,7 @@ function Page() {
                 price: chat.negotiation.price,
                 accepted: chat.negotiation.accepted
             }
-        }, projectQuery.data ? projectQuery.data?.allowedSiteUrl : "")
+        }, productQuery.data ? productQuery.data.project?.allowedSiteUrl : "")
 
         form.reset()
     }
