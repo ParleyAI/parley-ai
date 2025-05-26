@@ -37,7 +37,18 @@ const formSchema = z.object({
         .min(1, { message: "Minimum price is required" }),
     price: z.string()
         .min(1, { message: "Price is required" }),
-})
+}).refine(
+    (data) => {
+        const min = parseFloat(data.minimumPrice);
+        const price = parseFloat(data.price);
+        if (isNaN(min) || isNaN(price)) return true;
+        return min < price;
+    },
+    {
+        message: "Minimum price must be lower than price",
+        path: ["minimumPrice"],
+    }
+)
 
 export default function NewProductPage() {
     const productMutation = api.product.createProduct.useMutation()
@@ -56,8 +67,6 @@ export default function NewProductPage() {
     })
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
-        console.log(values)
-
         await productMutation.mutateAsync({
             name: values.name,
             description: values.description,
