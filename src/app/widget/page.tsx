@@ -117,7 +117,7 @@ function Page() {
         }
 
         window.parent.postMessage({
-            token: searchParams.get("token"),
+            secretKey: productQuery.data?.secretKey,
             type: chat.negotiation.accepted ? "accepted" : "message",
             message: chat.negotiation.accepted ? "Negotiation accepted" : values.message,
             data: {

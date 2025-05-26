@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import crypto from "crypto";
 
 const editProductSchema = z.object({
     productId: z.string().min(1),
@@ -48,6 +49,7 @@ export const productRouter = createTRPCRouter({
                     minimumPrice: input.minimumPrice,
                     price: input.price,
                     projectId: project.id,
+                    secretKey: crypto.randomBytes(16).toString('hex'),
                 },
             });
 
