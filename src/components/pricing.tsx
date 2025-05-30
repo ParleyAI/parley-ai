@@ -4,16 +4,38 @@ import { Button } from '@/components/ui/button'
 import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { initWidget } from '@parleyai/nodejs-sdk'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function Pricing() {
+    const [config, setConfig] = useState<{
+        widgetSource?: string;
+        token: string;
+    }>({
+        widgetSource: "http://localhost:3000/widget",
+        token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIyZmIxYjA2Ny05ZDViLTRkYmMtYjA0OC00ZGE4NWZhZDAxZWQiLCJpYXQiOjE3NDg2MTc1NDEsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.If3tPRB4wmFEKzCOzAOyNRYDqDJt5JR3BRjnL3ZPNbU",
+    });
+
+    useEffect(() => {
+        const isLocalhost = typeof window !== "undefined" ? window.location.hostname === "localhost" : false;
+
+        if (!isLocalhost) {
+            setConfig({
+                token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1MjU1ZjBjMy1hYzg2LTQ1N2EtODJjNS1hNzIzYmQ1YmJmNzIiLCJpYXQiOjE3NDg2MjY0OTMsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.pO-iQifIqbOg8ma1rvNY2EJasy-20RjTKV2KxN8ErOg",
+            })
+        } else {
+            setConfig({
+                widgetSource: "http://localhost:3000/widget",
+                token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIyZmIxYjA2Ny05ZDViLTRkYmMtYjA0OC00ZGE4NWZhZDAxZWQiLCJpYXQiOjE3NDg2MTc1NDEsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.If3tPRB4wmFEKzCOzAOyNRYDqDJt5JR3BRjnL3ZPNbU",
+            })
+        }
+    }, [])
+
     const [price, setPrice] = useState("")
 
     function initNegotiate() {
         initWidget({
-            // token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1MjU1ZjBjMy1hYzg2LTQ1N2EtODJjNS1hNzIzYmQ1YmJmNzIiLCJpYXQiOjE3NDg2MjY0OTMsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.pO-iQifIqbOg8ma1rvNY2EJasy-20RjTKV2KxN8ErOg",
-            widgetSource: "http://localhost:3000/widget",
-            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIyZmIxYjA2Ny05ZDViLTRkYmMtYjA0OC00ZGE4NWZhZDAxZWQiLCJpYXQiOjE3NDg2MTc1NDEsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.If3tPRB4wmFEKzCOzAOyNRYDqDJt5JR3BRjnL3ZPNbU",
+            token: config.token,
+            widgetSource: config.widgetSource,
             onAccept: (data) => {
                 const message = data.data.price.toString()
                 setPrice(message)
