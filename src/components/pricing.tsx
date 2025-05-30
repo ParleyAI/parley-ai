@@ -11,9 +11,9 @@ export default function Pricing() {
 
     function initNegotiate() {
         initWidget({
-            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIzOGY1MzViNi0xNmJjLTRmMzItODliYi02OWUyMjRhMzJlY2MiLCJpYXQiOjE3NDc1MDQ4NzAsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.U1y2ObYQZX4YHDex4GFK7muWnKh9vhccYX_719ak6C8",
+            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1MjU1ZjBjMy1hYzg2LTQ1N2EtODJjNS1hNzIzYmQ1YmJmNzIiLCJpYXQiOjE3NDg2MjY0OTMsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.pO-iQifIqbOg8ma1rvNY2EJasy-20RjTKV2KxN8ErOg",
             // widgetSource: "http://localhost:3000/widget",
-            // token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1ZjEyNzk1NS04NmE5LTQyN2QtOTBhMS05NzcwYmMzOTc1N2MiLCJpYXQiOjE3NDczODQwNjcsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.XeLdxbdVlFdhe3M1Q7CMxGa8PBE2clHZ1vbCejhLRwU",
+            // token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIyZmIxYjA2Ny05ZDViLTRkYmMtYjA0OC00ZGE4NWZhZDAxZWQiLCJpYXQiOjE3NDg2MTc1NDEsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.If3tPRB4wmFEKzCOzAOyNRYDqDJt5JR3BRjnL3ZPNbU",
             onAccept: (data) => {
                 const message = data.data.price.toString()
                 setPrice(message)
