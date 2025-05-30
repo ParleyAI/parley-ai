@@ -11,9 +11,9 @@ export default function Pricing() {
 
     function initNegotiate() {
         initWidget({
-            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1MjU1ZjBjMy1hYzg2LTQ1N2EtODJjNS1hNzIzYmQ1YmJmNzIiLCJpYXQiOjE3NDg2MjY0OTMsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.pO-iQifIqbOg8ma1rvNY2EJasy-20RjTKV2KxN8ErOg",
-            // widgetSource: "http://localhost:3000/widget",
-            // token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIyZmIxYjA2Ny05ZDViLTRkYmMtYjA0OC00ZGE4NWZhZDAxZWQiLCJpYXQiOjE3NDg2MTc1NDEsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.If3tPRB4wmFEKzCOzAOyNRYDqDJt5JR3BRjnL3ZPNbU",
+            // token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiI1MjU1ZjBjMy1hYzg2LTQ1N2EtODJjNS1hNzIzYmQ1YmJmNzIiLCJpYXQiOjE3NDg2MjY0OTMsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.pO-iQifIqbOg8ma1rvNY2EJasy-20RjTKV2KxN8ErOg",
+            widgetSource: "http://localhost:3000/widget",
+            token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIyZmIxYjA2Ny05ZDViLTRkYmMtYjA0OC00ZGE4NWZhZDAxZWQiLCJpYXQiOjE3NDg2MTc1NDEsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.If3tPRB4wmFEKzCOzAOyNRYDqDJt5JR3BRjnL3ZPNbU",
             onAccept: (data) => {
                 const message = data.data.price.toString()
                 setPrice(message)
@@ -76,7 +76,7 @@ export default function Pricing() {
                             <div className="space-y-4">
                                 <div>
                                     <h2 className="font-medium">Pro</h2>
-                                    <span className="my-3 block text-2xl font-semibold">{price ? `${price} / mo` : "$30/mo"}</span>
+                                    <span className="my-3 block text-2xl font-semibold">${price ? `${price} / mo` : "30 / mo"}</span>
                                 </div>
 
                                 <Button

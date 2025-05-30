@@ -105,7 +105,7 @@ export const chatRouter = createTRPCRouter({
             const responseFormat = z.object({
                 message: z.string(),
                 negotiation: z.object({
-                    price: z.string(),
+                    price: z.number(),
                     accepted: z.boolean()
                 })
             })
