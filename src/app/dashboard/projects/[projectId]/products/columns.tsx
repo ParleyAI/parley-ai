@@ -74,9 +74,9 @@ export const columns: ColumnDef<Product>[] = [
         cell: ({ row }) => {
             const product = row.original
 
-            async function createJwt(productId: string) {
+            async function createJwt() {
                 const jwt = await signJwt({
-                    productId,
+                    productId: product.id,
                 });
 
                 if (!jwt) return
@@ -85,6 +85,14 @@ export const columns: ColumnDef<Product>[] = [
 
                 toast.success("Product token copied to clipboard", {
                     description: "You can now use this token to access the product.",
+                })
+            }
+
+            function copySecretKey() {
+                void navigator.clipboard.writeText(product.secretKey);
+
+                toast.success("Product secret key copied to clipboard", {
+                    description: "You can now use this key to validate webhooks.",
                 })
             }
 
@@ -99,9 +107,14 @@ export const columns: ColumnDef<Product>[] = [
                     <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
                         <DropdownMenuItem
-                            onClick={() => createJwt(product.id)}
+                            onClick={createJwt}
                         >
                             Copy product token
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                            onClick={copySecretKey}
+                        >
+                            Copy secret key
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <EditProduct product={product}>
