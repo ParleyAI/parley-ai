@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
 import { zodResponseFormat } from "openai/helpers/zod";
-import { chatInstruction } from "@/lib/chatInstruction";
+import { instruction, type Instruction } from "@/lib/instruction";
 
 export const chatRouter = createTRPCRouter({
     createChat: publicProcedure
@@ -26,13 +26,19 @@ export const chatRouter = createTRPCRouter({
                 }
             })
 
-            const instruction = chatInstruction(product)
+            const instructionData: Instruction = {
+                minimumPrice: product.minimumPrice,
+                price: product.price,
+                currency: product.currency,
+                productName: product.name,
+                description: product.description
+            };
 
             await ctx.db.message.createMany({
                 data: [
                     {
                         chatId: chat.id,
-                        content: instruction,
+                        content: JSON.stringify(instructionData, null, 2),
                         side: "system"
                     },
                     {
@@ -113,6 +119,10 @@ export const chatRouter = createTRPCRouter({
             const response = await ctx.openAi.chat.completions.create({
                 model: 'gpt-4.1-mini',
                 messages: [
+                    {
+                        role: "system",
+                        content: instruction
+                    },
                     ...messages.map((m) => ({
                         role: m.side,
                         content: m.content,
