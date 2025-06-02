@@ -1,7 +1,6 @@
 "use client"
 
 import { api } from "@/trpc/react"
-import { useParams } from "next/navigation"
 import { DataTable } from "./data-table"
 import { columns } from "./columns"
 import { Separator } from "@/components/ui/separator"

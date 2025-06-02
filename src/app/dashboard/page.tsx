@@ -1,15 +1,12 @@
 "use client"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import DashboardLayout from "../_components/dashboardLayout"
 import { api } from "@/trpc/react"
 import { useClerk } from "@clerk/nextjs"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { type ChartConfig } from "@/components/ui/chart"
 import { Separator } from "@/components/ui/separator"
-import { useContext } from "react"
-import { CurrentProjectStore } from "@/stores/currentProject"
 
 export default function Page() {
   const clerk = useClerk()

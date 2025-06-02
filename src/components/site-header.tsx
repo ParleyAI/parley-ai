@@ -4,7 +4,7 @@ import { MenuIcon } from "lucide-react"
 import { useSidebar } from "@/components/ui/sidebar"
 import Image from "next/image"
 import Link from "next/link"
-import { useClerk, UserButton } from "@clerk/nextjs"
+import { useClerk } from "@clerk/nextjs"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -16,7 +16,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { IconBook, IconCreditCard, IconLogout, IconNotification, IconUserCircle } from "@tabler/icons-react"
-import { useContext } from "react"
 
 export function SiteHeader() {
     const { toggleSidebar } = useSidebar()

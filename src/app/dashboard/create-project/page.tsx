@@ -16,8 +16,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { api } from "@/trpc/react"
 import { useRouter } from "next/navigation"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import DashboardLayout from "@/app/_components/dashboard"
+import { Card, CardContent } from "@/components/ui/card"
 import { toast } from "sonner"
 import { Separator } from "@/components/ui/separator"
 
