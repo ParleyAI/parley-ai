@@ -1,7 +1,6 @@
 "use client"
 
 import { api } from "@/trpc/react"
-import { useParams } from "next/navigation"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
@@ -19,6 +18,9 @@ import { Input } from "@/components/ui/input"
 import { toast } from "sonner"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import DeleteProject from "@/components/delete-project"
+import { useContext } from "react"
+import { CurrentProjectStore } from "@/stores/currentProject"
+import { Separator } from "@/components/ui/separator"
 
 const formSchema = z.object({
     name: z.string().min(1, { message: "Name is required" }),
@@ -31,9 +33,11 @@ const formSchema = z.object({
 })
 
 export default function SettingsPage() {
-    const params = useParams()
+    const { currentProject } = useContext(CurrentProjectStore)
     const projectQuery = api.project.getById.useQuery({
-        projectId: params.projectId as string,
+        projectId: currentProject?.id ?? "",
+    }, {
+        enabled: !!currentProject?.id,
     })
     const projectMutation = api.project.edit.useMutation()
 
@@ -49,7 +53,7 @@ export default function SettingsPage() {
         projectMutation.mutate({
             name: values.name,
             allowedSiteUrl: values.allowedSiteUrl,
-            projectId: params.projectId as string,
+            projectId: projectQuery.data?.id ?? "",
         }, {
             onSuccess: () => {
                 toast.success("Project updated successfully")
@@ -62,7 +66,12 @@ export default function SettingsPage() {
 
     return (
         <main>
-            <h1 className="text-2xl font-bold mb-4">Settings</h1>
+            <div>
+                <h1 className="text-2xl font-medium">
+                    Settings
+                </h1>
+                <Separator className="my-4" />
+            </div>
 
             <Card>
                 <CardHeader>
@@ -121,7 +130,7 @@ export default function SettingsPage() {
                     <CardTitle>Danger Zone</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <DeleteProject projectId={params.projectId as string}>
+                    <DeleteProject projectId={currentProject?.id ?? ""}>
                         <Button variant="destructive">
                             Delete Project
                         </Button>

@@ -19,6 +19,7 @@ import { useRouter } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import DashboardLayout from "@/app/_components/dashboard"
 import { toast } from "sonner"
+import { Separator } from "@/components/ui/separator"
 
 const formSchema = z.object({
     name: z.string().min(1, { message: "Name is required" }),
@@ -53,13 +54,15 @@ export default function NewProjectPage() {
     }
 
     return (
-        <DashboardLayout>
-            <main className="max-w-xl mx-auto py-10 px-6">
+        <>
+            <div>
+                <h1 className="text-2xl font-medium">
+                    Create Project
+                </h1>
+                <Separator className="my-4" />
+            </div>
+            <section className="max-w-xl mx-auto py-10 px-6">
                 <Card>
-                    <CardHeader className="">
-                        <CardTitle>Create Project</CardTitle>
-                        <CardDescription>This is the create project page.</CardDescription>
-                    </CardHeader>
                     <CardContent>
                         <Form {...form}>
                             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -102,7 +105,7 @@ export default function NewProjectPage() {
                         </Form>
                     </CardContent>
                 </Card>
-            </main>
-        </DashboardLayout>
+            </section>
+        </>
     );
 }

@@ -1,12 +1,15 @@
 "use client"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import DashboardLayout from "../_components/dashboard"
+import DashboardLayout from "../_components/dashboardLayout"
 import { api } from "@/trpc/react"
 import { useClerk } from "@clerk/nextjs"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { type ChartConfig } from "@/components/ui/chart"
+import { Separator } from "@/components/ui/separator"
+import { useContext } from "react"
+import { CurrentProjectStore } from "@/stores/currentProject"
 
 export default function Page() {
   const clerk = useClerk()
@@ -33,7 +36,13 @@ export default function Page() {
   }, [] as { month: string; chats: number }[])?.sort((a, b) => a.month.localeCompare(b.month)) ?? [];
 
   return (
-    <DashboardLayout>
+    <>
+      <div>
+        <h1 className="text-2xl font-medium">
+          Overview
+        </h1>
+        <Separator className="my-4" />
+      </div>
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader>
@@ -97,6 +106,6 @@ export default function Page() {
           </CardContent>
         </Card>
       </section>
-    </DashboardLayout>
+    </>
   )
 }

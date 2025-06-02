@@ -1,6 +1,8 @@
 import "@/styles/globals.css";
 import { type Metadata } from "next";
 import { Geist } from "next/font/google";
+import ProjectStore from "./projectStore";
+import DashboardLayout from "../_components/dashboardLayout";
 
 export const metadata: Metadata = {
     title: "Dashboard - ParleyAI",
@@ -23,7 +25,11 @@ export default function RootLayout({
     return (
         <html lang="en" className={`${geist.variable}`}>
             <body>
-                {children}
+                <ProjectStore>
+                    <DashboardLayout>
+                        {children}
+                    </DashboardLayout>
+                </ProjectStore>
             </body>
         </html>
     );
