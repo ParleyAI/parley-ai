@@ -68,7 +68,7 @@ export const userRouter = createTRPCRouter({
                     name: "Pro Plan",
                     description: "Upgrade to Pro Plan",
                 },
-                customPrice: input.customPrice,
+                customPrice: input.customPrice * 100,
                 testMode: true
             })
 
