@@ -12,7 +12,8 @@ import { ZodError } from "zod";
 
 import { db } from "@/server/db";
 import { openAi } from "../openai";
-import { auth } from "@clerk/nextjs/server";
+import { auth, createClerkClient } from "@clerk/nextjs/server";
+import { env } from "@/env";
 
 /**
  * 1. CONTEXT
@@ -31,6 +32,9 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
     db,
     openAi: openAi,
     auth: await auth(),
+    clerk: createClerkClient({
+      secretKey: env.CLERK_SECRET_KEY,
+    }),
     ...opts,
   };
 };

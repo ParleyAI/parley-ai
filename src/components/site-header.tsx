@@ -76,10 +76,12 @@ export function SiteHeader() {
                                     <IconUserCircle />
                                     Account
                                 </DropdownMenuItem>
-                                <DropdownMenuItem>
-                                    <IconCreditCard />
-                                    Billing
-                                </DropdownMenuItem>
+                                <Link href="/dashboard/billing">
+                                    <DropdownMenuItem>
+                                        <IconCreditCard />
+                                        Billing
+                                    </DropdownMenuItem>
+                                </Link>
                                 <DropdownMenuItem>
                                     <IconNotification />
                                     Notifications

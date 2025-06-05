@@ -34,9 +34,6 @@ export default function Pricing() {
             onAccept: (data) => {
                 const message = data.data.price.toString()
                 setPrice(message)
-            },
-            onMessage: (data) => {
-                console.log("Message received:", data.message);
             }
         })
     }
@@ -96,13 +93,26 @@ export default function Pricing() {
                                     <span className="my-3 block text-2xl font-semibold">${price ? `${price} / mo` : "30 / mo"}</span>
                                 </div>
 
-                                <Button
-                                    onClick={initNegotiate}
-                                    className="w-full">
-                                    <p>
-                                        {!price ? "Start Negotiation" : "Get Started"}
-                                    </p>
-                                </Button>
+                                {
+                                    !price ? (
+                                        <Button
+                                            onClick={initNegotiate}
+                                            className="w-full">
+                                            <p>
+                                                Start Negotiation
+                                            </p>
+                                        </Button>
+                                    ) : (
+                                        <Link
+                                            href="/dashboard"
+                                            className="w-full">
+                                            <Button variant="outline">
+                                                Get Started
+                                            </Button>
+                                        </Link>
+                                    )
+                                }
+
                             </div>
 
                             <div>

@@ -20,6 +20,7 @@ import {
     FormItem,
     FormMessage,
 } from "@/components/ui/form"
+import { IconX } from "@tabler/icons-react"
 
 const formSchema = z.object({
     message: z.string()
@@ -158,14 +159,21 @@ function Page() {
 
     return (
         <Card className="h-screen">
-            <CardHeader className="flex items-center gap-x-2">
-                <Avatar className="size-8">
-                    <AvatarImage src="/logo.png" />
-                    <AvatarFallback>P</AvatarFallback>
-                </Avatar>
-                <h1 className="text-base font-semibold">
-                    Chat with Parley
-                </h1>
+            <CardHeader className="flex items-center justify-between gap-x-2">
+                <div className="flex items-center gap-2">
+                    <Avatar className="size-8">
+                        <AvatarImage src="/logo.png" />
+                        <AvatarFallback>P</AvatarFallback>
+                    </Avatar>
+                    <h1 className="text-base font-semibold">
+                        Chat with Parley
+                    </h1>
+                </div>
+                <Button variant={"ghost"} size={"icon"} onClick={() => {
+                    window.close();
+                }}>
+                    <IconX className="size-6" />
+                </Button>
             </CardHeader>
             <CardContent className="space-y-4 overflow-y-auto min-h-[300px]" ref={scrollableDivRef}>
                 {

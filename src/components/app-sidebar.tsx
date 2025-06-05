@@ -1,6 +1,6 @@
 "use client"
 
-import { Calendar, Home, Inbox, Search, Settings, Blocks } from "lucide-react"
+import { Home, Settings, Blocks } from "lucide-react"
 
 import * as React from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
@@ -23,6 +23,7 @@ import {
 import {
     Sidebar,
     SidebarContent,
+    SidebarFooter,
     SidebarGroup,
     SidebarGroupContent,
     SidebarMenu,
@@ -34,6 +35,7 @@ import Link from "next/link"
 import { IconPlus } from "@tabler/icons-react"
 import { CurrentProjectStore } from "@/stores/currentProject"
 import { api } from "@/trpc/react"
+import UpgradePlan from "./upgrade-plan"
 
 // Menu items.
 const items = [
@@ -58,6 +60,7 @@ export function AppSidebar() {
     const [open, setOpen] = React.useState(false)
     const projects = api.project.getAll.useQuery()
     const { currentProject, setCurrentProject } = React.useContext(CurrentProjectStore)
+    const user = api.user.getCurrentUser.useQuery()
 
     React.useEffect(() => {
         if (!currentProject) {
@@ -151,7 +154,14 @@ export function AppSidebar() {
                         </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>
-            </SidebarContent >
-        </Sidebar >
+            </SidebarContent>
+            <SidebarFooter>
+                {
+                    !user.data?.subscribed && (
+                        <UpgradePlan />
+                    )
+                }
+            </SidebarFooter>
+        </Sidebar>
     )
 }
