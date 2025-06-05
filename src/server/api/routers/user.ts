@@ -59,7 +59,7 @@ export const userRouter = createTRPCRouter({
             const response = await createCheckout(182364, 836146, {
                 checkoutData: {
                     custom: {
-                        userId: user.id,
+                        user_id: user.id,
                         email: user.emailAddresses[0]?.emailAddress,
                     },
                     email: user.emailAddresses[0]?.emailAddress,

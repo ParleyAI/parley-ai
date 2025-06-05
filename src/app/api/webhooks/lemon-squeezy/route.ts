@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
         meta: {
             event_name: string;
             custom_data: {
-                userId: string;
+                user_id: string;
             };
         };
         data: {
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
 
     await db.user.update({
         where: {
-            clerkUserId: data.meta.custom_data.userId,
+            clerkUserId: data.meta.custom_data.user_id,
         },
         data: {
             subscribed,
