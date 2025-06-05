@@ -2,10 +2,103 @@
 
 import { env } from "@/env";
 import { db } from "@/server/db";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 
-export async function POST(request: NextRequest) {
+export interface BodyData {
+    data: Data;
+    meta: Meta;
+}
+
+export interface Data {
+    id: string;
+    type: string;
+    links: DataLinks;
+    attributes: Attributes;
+    relationships: Relationships;
+}
+
+export interface Attributes {
+    urls: Urls;
+    pause: null;
+    status: string;
+    ends_at: null;
+    order_id: number;
+    store_id: number;
+    cancelled: boolean;
+    renews_at: Date;
+    test_mode: boolean;
+    user_name: string;
+    card_brand: string;
+    created_at: Date;
+    product_id: number;
+    updated_at: Date;
+    user_email: string;
+    variant_id: number;
+    customer_id: number;
+    product_name: string;
+    variant_name: string;
+    order_item_id: number;
+    trial_ends_at: null;
+    billing_anchor: number;
+    card_last_four: string;
+    status_formatted: string;
+    first_subscription_item: FirstSubscriptionItem;
+}
+
+export interface FirstSubscriptionItem {
+    id: number;
+    price_id: number;
+    quantity: number;
+    created_at: Date;
+    updated_at: Date;
+    is_usage_based: boolean;
+    subscription_id: number;
+}
+
+export interface Urls {
+    customer_portal: string;
+    update_payment_method: string;
+    customer_portal_update_subscription: string;
+}
+
+export interface DataLinks {
+    self: string;
+}
+
+export interface Relationships {
+    order: Customer;
+    store: Customer;
+    product: Customer;
+    variant: Customer;
+    customer: Customer;
+    "order-item": Customer;
+    "subscription-items": Customer;
+    "subscription-invoices": Customer;
+}
+
+export interface Customer {
+    links: CustomerLinks;
+}
+
+export interface CustomerLinks {
+    self: string;
+    related: string;
+}
+
+export interface Meta {
+    test_mode: boolean;
+    event_name: string;
+    webhook_id: string;
+    custom_data: CustomData;
+}
+
+export interface CustomData {
+    email: string;
+    user_id: string;
+}
+
+export async function POST(request: Request) {
     const secret = env.LEMON_SQUEEZY_WEBHOOK_SECRET;
 
     const rawBody = await request.text();
@@ -23,27 +116,19 @@ export async function POST(request: NextRequest) {
         return NextResponse.json("Invalid request", { status: 400 });
     }
 
-    const data = request.body as unknown as {
-        meta: {
-            event_name: string;
-            custom_data: {
-                user_id: string;
-            };
-        };
-    };
+    const eventType = request.headers.get('x-event-name');
 
-    if (
-        data.meta.event_name !== "subscription_created" &&
-        data.meta.event_name !== "subscription_expired"
-    ) {
-        return NextResponse.json("Unsupported event type", { status: 400 });
-    }
+    const data = JSON.parse(rawBody) as BodyData;
 
-    const subscribed = data.meta.event_name === "subscription_created" ?
+    const subscribed = eventType === "subscription_created" ?
         true :
-        data.meta.event_name === "subscription_expired" ?
+        eventType === "subscription_expired" ?
             false :
             undefined;
+
+    if (subscribed === undefined) {
+        return NextResponse.json("Unsupported event type", { status: 400 });
+    }
 
     await db.user.update({
         where: {
