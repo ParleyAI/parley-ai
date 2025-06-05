@@ -72,6 +72,9 @@ export const userRouter = createTRPCRouter({
                 testMode: true
             })
 
-            return response.data?.data;
+            return {
+                other: response,
+                data: response.data?.data
+            };
         }),
 });

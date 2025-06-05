@@ -35,7 +35,8 @@ export default function UpgradePlan() {
                     customPrice: data.data.price
                 }, {
                     onSuccess: (data) => {
-                        window.open(data?.attributes.url, "_blank");
+                        console.log(data)
+                        window.open(data.data?.attributes.url, "_blank");
                     },
                     onError: () => {
                         toast.error("Failed to upgrade plan");
