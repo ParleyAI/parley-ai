@@ -34,11 +34,27 @@ export const productRouter = createTRPCRouter({
                     user: {
                         clerkUserId: ctx.auth.userId
                     }
+                },
+                include: {
+                    products: true,
                 }
+            }).catch(() => {
+                throw new Error("Error fetching project");
             });
 
             if (!project) {
                 throw new Error("Project not found")
+            }
+
+            const user = await ctx.db.user.findUnique({
+                where: {
+                    clerkUserId: ctx.auth.userId
+                }
+            });
+
+            // subscription limit
+            if (project.products.length >= 2 && !user?.subscribed) {
+                throw new Error("You can only have 2 products per project, upgrade to add more");
             }
 
             const product = await ctx.db.product.create({
@@ -51,6 +67,8 @@ export const productRouter = createTRPCRouter({
                     projectId: project.id,
                     secretKey: crypto.randomBytes(16).toString('hex'),
                 },
+            }).catch(() => {
+                throw new Error("Error creating product");
             });
 
             return product

@@ -46,10 +46,16 @@ export default function NewProjectPage() {
         await projectMutation.mutateAsync({
             name: values.name,
             allowedSiteUrl: values.allowedSiteUrl,
+        }, {
+            onSuccess: () => {
+                form.reset()
+                toast.success("Project created successfully")
+                router.push("/dashboard")
+            },
+            onError: (error) => {
+                toast.error(error.message || "Failed to create project")
+            },
         })
-
-        router.push("/dashboard")
-        toast.success("Project created successfully")
     }
 
     return (

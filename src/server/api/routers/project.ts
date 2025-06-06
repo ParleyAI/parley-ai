@@ -12,6 +12,27 @@ export const projectRouter = createTRPCRouter({
                 throw new Error("User not authenticated");
             }
 
+
+            const user = await ctx.db.user.findUnique({
+                where: {
+                    clerkUserId: ctx.auth.userId
+                },
+                include: {
+                    projects: true,
+                }
+            }).catch(() => {
+                throw new Error("User not found");
+            });
+
+            if (!user) {
+                throw new Error("User not found");
+            }
+
+            // subscription limit
+            if (user.projects.length >= 1 && !user.subscribed) {
+                throw new Error("User has reached the maximum number of projects, upgrade to add more");
+            }
+
             const project = await ctx.db.project.create({
                 data: {
                     name: input.name,
@@ -23,6 +44,8 @@ export const projectRouter = createTRPCRouter({
                         }
                     }
                 }
+            }).catch(() => {
+                throw new Error("Failed to create project");
             });
 
             return project

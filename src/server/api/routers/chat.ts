@@ -13,11 +13,46 @@ export const chatRouter = createTRPCRouter({
             const product = await ctx.db.product.findUnique({
                 where: {
                     id: input.productId
+                },
+                include: {
+                    project: {
+                        include: {
+                            user: {
+                                select: {
+                                    id: true,
+                                }
+                            }
+                        }
+                    }
                 }
+            }).catch(() => {
+                throw new Error("Product not found")
             })
 
             if (!product) {
                 throw new Error("Product not found")
+            }
+
+            const user = await ctx.db.user.findUnique({
+                where: {
+                    id: product.project.user.id
+                }
+            }).catch(() => {
+                throw new Error("User not found")
+            })
+
+            const chats = await ctx.db.chat.findMany({
+                where: {
+                    productId: input.productId,
+                    createdAt: {
+                        gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) // last 30 days (1 month)
+                    }
+                }
+            })
+
+            // subscription limit
+            if (chats.length >= 100 && !user?.subscribed) {
+                throw new Error("You have reached the limit of 100 chats per product in the last 30 days. Please upgrade your subscription.")
             }
 
             const chat = await ctx.db.chat.create({

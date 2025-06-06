@@ -28,6 +28,7 @@ import { currencies } from "@/lib/currencies"
 import { Separator } from "@/components/ui/separator"
 import { useContext } from "react"
 import { CurrentProjectStore } from "@/stores/currentProject"
+import { toast } from "sonner"
 
 const formSchema = z.object({
     name: z.string()
@@ -77,9 +78,16 @@ export default function NewProductPage() {
             minimumPrice: parseFloat(values.minimumPrice),
             price: parseFloat(values.price),
             projectId: currentProject?.id ?? "",
+        }, {
+            onSuccess: () => {
+                form.reset()
+                router.push("/dashboard/products")
+                toast.success("Product created successfully")
+            },
+            onError: (error) => {
+                toast.error(error.message || "Failed to create product")
+            },
         })
-
-        router.push(`/dashboard/projects`)
     }
 
     return (
