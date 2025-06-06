@@ -20,7 +20,7 @@ import {
     FormItem,
     FormMessage,
 } from "@/components/ui/form"
-import { IconX } from "@tabler/icons-react"
+import { X } from "lucide-react"
 
 const formSchema = z.object({
     message: z.string()
@@ -172,7 +172,7 @@ function Page() {
                 <Button variant={"ghost"} size={"icon"} onClick={() => {
                     window.close();
                 }}>
-                    <IconX className="size-6" />
+                    <X className="size-6" />
                 </Button>
             </CardHeader>
             <CardContent className="space-y-4 overflow-y-auto min-h-[300px]" ref={scrollableDivRef}>

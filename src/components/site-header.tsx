@@ -1,6 +1,6 @@
 "use client"
 
-import { MenuIcon } from "lucide-react"
+import { Bell, Book, CreditCard, LogOut, MenuIcon, UserCircle } from "lucide-react"
 import { useSidebar } from "@/components/ui/sidebar"
 import Image from "next/image"
 import Link from "next/link"
@@ -15,7 +15,6 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
-import { IconBook, IconCreditCard, IconLogout, IconNotification, IconUserCircle } from "@tabler/icons-react"
 
 export function SiteHeader() {
     const { toggleSidebar } = useSidebar()
@@ -39,7 +38,7 @@ export function SiteHeader() {
                 </div>
                 <div className="flex items-center gap-x-6">
                     <span className="flex items-center gap-x-1 text-sm text-muted-foreground">
-                        <IconBook className="inline size-4" />
+                        <Book className="inline size-4" />
                         <Link href={"https://docs.parleyai.net"}>
                             Documentations
                         </Link>
@@ -73,23 +72,23 @@ export function SiteHeader() {
                             <DropdownMenuSeparator />
                             <DropdownMenuGroup>
                                 <DropdownMenuItem onClick={() => openUserProfile()}>
-                                    <IconUserCircle />
+                                    <UserCircle />
                                     Account
                                 </DropdownMenuItem>
                                 <Link href="/dashboard/billing">
                                     <DropdownMenuItem>
-                                        <IconCreditCard />
+                                        <CreditCard />
                                         Billing
                                     </DropdownMenuItem>
                                 </Link>
                                 <DropdownMenuItem>
-                                    <IconNotification />
+                                    <Bell />
                                     Notifications
                                 </DropdownMenuItem>
                             </DropdownMenuGroup>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => signOut()}>
-                                <IconLogout />
+                                <LogOut />
                                 Log out
                             </DropdownMenuItem>
                         </DropdownMenuContent>

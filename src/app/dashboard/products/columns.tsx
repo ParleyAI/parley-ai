@@ -11,11 +11,11 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { IconDotsVertical } from "@tabler/icons-react"
 import { signJwt } from "@/lib/verifyJwt"
 import { toast } from "sonner"
 import DeleteProduct from "@/components/delete-product"
 import EditProduct from "@/components/edit-product"
+import { EllipsisVertical } from "lucide-react"
 
 export const columns: ColumnDef<Product>[] = [
     {
@@ -101,7 +101,7 @@ export const columns: ColumnDef<Product>[] = [
                     <DropdownMenuTrigger asChild>
                         <Button variant="ghost" className="h-8 w-8 p-0">
                             <span className="sr-only">Open menu</span>
-                            <IconDotsVertical className="h-4 w-4" />
+                            <EllipsisVertical className="h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">

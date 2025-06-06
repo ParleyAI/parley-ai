@@ -1,6 +1,6 @@
 "use client"
 
-import { Home, Settings, Blocks } from "lucide-react"
+import { Home, Settings, Blocks, Plus } from "lucide-react"
 
 import * as React from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
@@ -32,7 +32,6 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image"
 import Link from "next/link"
-import { IconPlus } from "@tabler/icons-react"
 import { CurrentProjectStore } from "@/stores/currentProject"
 import { api } from "@/trpc/react"
 import UpgradePlan from "./upgrade-plan"
@@ -104,7 +103,7 @@ export function AppSidebar() {
                                             <Link href="/dashboard/create-project" onClick={() => setOpen(false)}>
                                                 <CommandItem
                                                 >
-                                                    <IconPlus className="mr-2 size-4" />
+                                                    <Plus className="mr-2 size-4" />
                                                     <span className="flex-1">Create new project</span>
                                                 </CommandItem>
                                             </Link>
