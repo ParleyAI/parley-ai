@@ -15,6 +15,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
+import { ModeToggle } from "./theme-toggle"
 
 export function SiteHeader() {
     const { toggleSidebar } = useSidebar()
@@ -43,6 +44,7 @@ export function SiteHeader() {
                             Documentations
                         </Link>
                     </span>
+                    <ModeToggle />
                     <DropdownMenu>
                         <DropdownMenuTrigger>
                             <Avatar className="size-9 rounded-lg">
