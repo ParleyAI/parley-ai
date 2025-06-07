@@ -22,10 +22,10 @@ RUN \
 ##### BUILDER
 
 FROM --platform=linux/amd64 node:20-alpine AS builder
-COPY .env.example .env
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+COPY .env.example .env
 
 # ENV NEXT_TELEMETRY_DISABLED 1
 
