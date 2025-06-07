@@ -42,3 +42,9 @@ jobs:
           build-args: |
             OPENAI_API_KEY=""
             NEXT_PUBLIC_CLIENTVAR=clientvar
+            JWT_SECRET=""
+            OPENAI_API_KEY=""
+            NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=""
+            CLERK_SECRET_KEY=""
+            LEMON_SQUEEZY_API_KEY=""
+            LEMON_SQUEEZY_WEBHOOK_SECRET=""
