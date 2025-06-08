@@ -23,6 +23,14 @@ const config = {
             }
         ]
     },
+    redirects: async () => [
+        {
+            source: '/:path*',
+            has: [{ type: 'host', value: 'www.parleyai.net' }],
+            destination: 'https://parleyai.net/:path*',
+            permanent: true
+        }
+    ],
     reactStrictMode: true,
     output: "standalone",
     // env: {
