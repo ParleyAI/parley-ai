@@ -23,7 +23,11 @@ const config = {
             }
         ]
     },
-    output: "standalone"
+    reactStrictMode: true,
+    output: "standalone",
+    // env: {
+    //     PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_live_Y2xlcmsucGFybGV5YWkubmV0JA",
+    // }
 };
 
 export default config;

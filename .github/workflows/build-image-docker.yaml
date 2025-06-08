@@ -40,11 +40,4 @@ jobs:
           push: true
           tags: ghcr.io/${{ steps.repository.outputs.lowercase }}:${{ steps.get_version.outputs.VERSION }}
           build-args: |
-            OPENAI_API_KEY=""
-            NEXT_PUBLIC_CLIENTVAR=clientvar
-            JWT_SECRET=""
-            OPENAI_API_KEY=""
-            NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=""
-            CLERK_SECRET_KEY=""
-            LEMON_SQUEEZY_API_KEY=""
-            LEMON_SQUEEZY_WEBHOOK_SECRET=""
+            INFISICAL_TOKEN=${{ secrets.INFISICAL_TOKEN }}
