@@ -9,7 +9,7 @@ ARG INFISICAL_TOKEN
 
 WORKDIR /app
 
-RUN infisical export > .env --token ${INFISICAL_TOKEN} --env=prod
+RUN infisical export > .env --token ${INFISICAL_TOKEN} --env=prod --path="/web"
 
 # Install Prisma Client - remove if not using Prisma
 
