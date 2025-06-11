@@ -3,6 +3,7 @@ import { chatRouter } from "./routers/chat";
 import { productRouter } from "./routers/product";
 import { userRouter } from "./routers/user";
 import { projectRouter } from "./routers/project";
+import { blogRouter } from "./routers/blog";
 
 /**
  * This is the primary router for your server.
@@ -13,7 +14,8 @@ export const appRouter = createTRPCRouter({
   chat: chatRouter,
   product: productRouter,
   user: userRouter,
-  project: projectRouter
+  project: projectRouter,
+  blog: blogRouter
 });
 
 // export type definition of API

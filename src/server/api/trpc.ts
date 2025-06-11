@@ -14,6 +14,7 @@ import { db } from "@/server/db";
 import { openAi } from "../openai";
 import { auth, createClerkClient } from "@clerk/nextjs/server";
 import { env } from "@/env";
+import { strapi } from '@strapi/client';
 
 /**
  * 1. CONTEXT
@@ -34,6 +35,10 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
     auth: await auth(),
     clerk: createClerkClient({
       secretKey: env.CLERK_SECRET_KEY,
+    }),
+    strapi: strapi({
+      baseURL: 'https://cms.parleyai.net/api',
+      auth: "01c6fee9694667ed24a19939499c441e91e3f2cf23fb3d459454759b4dbdb6ff297fd9d45e62680e4f8274638d6ebe1f502ed538f076c0fc5301f9c40c284567f560bc250d81c24c231d5501f15bf1e122cd0e95e5373726d30eb3f4f968b81eb2f87583562ee609e04bdeb9a004bbd32c42802feb173c27ebce86689de46bbe"
     }),
     ...opts,
   };
