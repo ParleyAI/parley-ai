@@ -149,7 +149,7 @@ export default async function Page({ params }: Props) {
         data: Blog[];
     } | null;
 
-    if (!blog) {
+    if (!blog?.data || blog.data.length === 0) {
         redirect("/");
     }
 
