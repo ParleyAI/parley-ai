@@ -20,6 +20,10 @@ const config = {
             {
                 protocol: 'https',
                 hostname: 'html.tailus.io'
+            },
+            {
+                protocol: 'https',
+                hostname: 'res.cloudinary.com'
             }
         ]
     },

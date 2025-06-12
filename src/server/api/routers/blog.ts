@@ -1,39 +1,38 @@
 import { z } from "zod";
 
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import { zodResponseFormat } from "openai/helpers/zod";
+import { blogInstruction } from "@/lib/blogInstruction";
 
 export const blogRouter = createTRPCRouter({
-    getBlogPost: publicProcedure
+    createBlog: publicProcedure
         .input(z.object({
-            slug: z.string().min(1),
+            topic: z.string().min(1),
         }))
-        .query(async ({ ctx, input }) => {
-            const article = await ctx.strapi.collection("articles").find({
-                filters: {
-                    slug: {
-                        $eq: input.slug
-                    }
-                },
-                populate: "*"
+        .mutation(async ({ ctx, input }) => {
+            const responseFormat = z.object({
+                title: z.string().min(1),
+                description: z.string().min(1),
+                content: z.string().min(1),
             })
 
-            if (!article) {
-                throw new Error("Article not found")
-            }
+            const response = await ctx.openAi.chat.completions.create({
+                model: 'gpt-4.1-mini',
+                messages: [
+                    {
+                        role: "system",
+                        content: blogInstruction
+                    },
+                    {
+                        role: "system",
+                        content: input.topic,
+                    }
+                ],
+                response_format: zodResponseFormat(responseFormat, "response_format"),
+            })
 
-            return article.data[0]
+            const assistantMessage = JSON.parse(response.choices[0]!.message.content!) as z.infer<typeof responseFormat>;
+
+            return assistantMessage
         }),
-
-    getBlogPosts: publicProcedure
-        .query(async ({ ctx }) => {
-            const articles = await ctx.strapi.collection("articles").find({
-                pagination: {
-                    pageSize: 100, // Adjust as needed
-                },
-            });
-
-            return articles.data as unknown as {
-                slug: string;
-            }[]
-        }),
-})
+});

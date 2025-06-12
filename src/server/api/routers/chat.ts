@@ -170,13 +170,7 @@ export const chatRouter = createTRPCRouter({
                 response_format: zodResponseFormat(responseFormat, "response_format"),
             })
 
-            const assistantMessage = JSON.parse(response.choices[0]!.message.content!) as {
-                message: string,
-                negotiation: {
-                    price: string,
-                    accepted: string
-                }
-            }
+            const assistantMessage = JSON.parse(response.choices[0]!.message.content!) as z.infer<typeof responseFormat>;
 
             const assistantDate = new Date()
 

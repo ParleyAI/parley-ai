@@ -7,15 +7,20 @@ export default function CallToAction() {
             <div className="mx-auto max-w-5xl rounded-3xl border px-6 py-12 md:py-20 lg:py-32">
                 <div className="text-center">
                     <h2 className="text-balance text-4xl font-semibold lg:text-5xl">
-                        Upgrade your sales with Parley
+                        Start selling more with Parley AI
                     </h2>
+                    <p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto">
+                        Parley AI is a powerful assistant that helps you selling more products and services by making negotiation with your customer easier.
+                    </p>
 
                     <div className="mt-12 flex flex-wrap justify-center gap-4">
                         <Button
                             asChild
                             size="lg">
                             <Link href="/dashboard">
-                                <span>Get Started</span>
+                                <span>
+                                    Start selling more
+                                </span>
                             </Link>
                         </Button>
 

@@ -12,10 +12,10 @@ import { blogRouter } from "./routers/blog";
  */
 export const appRouter = createTRPCRouter({
   chat: chatRouter,
+  blog: blogRouter,
   product: productRouter,
   user: userRouter,
   project: projectRouter,
-  blog: blogRouter
 });
 
 // export type definition of API

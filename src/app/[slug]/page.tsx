@@ -1,17 +1,56 @@
 "use server"
 
 import { HeroHeader } from "@/components/header";
-import { api } from "@/trpc/server";
-import { strapi } from "@strapi/client";
 import { redirect } from "next/navigation";
+import type { Metadata } from 'next'
+import Image from "next/image";
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import FooterSection from "@/components/footer";
+import CallToAction from "@/components/call-to-action";
+import { strapiClient } from "@/server/strapi";
+
+type Props = {
+    params: Promise<{
+        slug: string
+    }>
+}
+
+export async function generateMetadata(
+    { params }: Props,
+): Promise<Metadata> {
+    const { slug } = await params
+
+    const article = await strapiClient.collection("articles").find({
+        filters: {
+            slug: {
+                $eq: slug
+            }
+        },
+        populate: "*"
+    }) as unknown as {
+        data: {
+            id: string;
+            title: string;
+            description: string;
+            slug: string;
+            cover: {
+                url: string;
+            }
+        }[]
+    }
+
+    return {
+        title: article.data[0]?.title,
+        description: article.data[0]?.description,
+        openGraph: {
+            images: [article.data[0]?.cover?.url ?? `/api/og?title=${article.data[0]?.title}`],
+        },
+    }
+}
 
 export async function generateStaticParams() {
-    const client = strapi({
-        baseURL: 'https://cms.parleyai.net/api',
-        auth: "01c6fee9694667ed24a19939499c441e91e3f2cf23fb3d459454759b4dbdb6ff297fd9d45e62680e4f8274638d6ebe1f502ed538f076c0fc5301f9c40c284567f560bc250d81c24c231d5501f15bf1e122cd0e95e5373726d30eb3f4f968b81eb2f87583562ee609e04bdeb9a004bbd32c42802feb173c27ebce86689de46bbe"
-    })
-
-    const articles = await client.collection("articles").find({
+    const articles = await strapiClient.collection("articles").find({
         pagination: {
             pageSize: 100,
         },
@@ -26,18 +65,89 @@ export async function generateStaticParams() {
     }))
 }
 
-export default async function Page({
-    params,
-}: {
-    params: Promise<{ slug: string }>
-}) {
+export interface Blog {
+    id: number;
+    documentId: string;
+    title: string;
+    description: string;
+    slug: string;
+    createdAt: Date;
+    updatedAt: Date;
+    publishedAt: Date;
+    cover: Cover;
+    author: null;
+    category: null;
+    blocks: Block[];
+}
+
+export interface Block {
+    __component: string;
+    id: number;
+    body: string;
+}
+
+export interface Cover {
+    id: number;
+    documentId: string;
+    name: string;
+    alternativeText: null;
+    caption: null;
+    width: number;
+    height: number;
+    formats: Formats;
+    hash: string;
+    ext: string;
+    mime: string;
+    size: number;
+    url: string;
+    previewUrl: null;
+    provider: string;
+    provider_metadata: ProviderMetadata;
+    createdAt: Date;
+    updatedAt: Date;
+    publishedAt: Date;
+}
+
+export interface Formats {
+    large: Large;
+    small: Large;
+    medium: Large;
+    thumbnail: Large;
+}
+
+export interface Large {
+    ext: string;
+    url: string;
+    hash: string;
+    mime: string;
+    name: string;
+    path: null;
+    size: number;
+    width: number;
+    height: number;
+    sizeInBytes: number;
+    provider_metadata: ProviderMetadata;
+}
+
+export interface ProviderMetadata {
+    public_id: string;
+    resource_type: string;
+}
+
+
+export default async function Page({ params }: Props) {
     const { slug } = await params;
 
-    const blog = await api.blog.getBlogPost({
-        slug,
-    }).catch(() => {
-        return null; // Handle the case where the blog post is not found
-    })
+    const blog = await strapiClient.collection("articles").find({
+        filters: {
+            slug: {
+                $eq: slug
+            }
+        },
+        populate: "*"
+    }) as unknown as {
+        data: Blog[];
+    } | null;
 
     if (!blog) {
         redirect("/");
@@ -47,11 +157,33 @@ export default async function Page({
         <>
             <HeroHeader />
             <main className="py-16 md:py-32">
-                <div className="mx-auto max-w-5xl px-6">
-                    <h1>{slug}</h1>
-                    <p>The blog post you are looking for does not exist.</p>
+                <div className="mx-auto max-w-5xl px-6 mt-10">
+                    <div>
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
+                            {blog.data[0]?.title}
+                        </h1>
+                        <p className="text-lg md:text-xl text-muted-foreground mb-8">
+                            {blog.data[0]?.description}
+                        </p>
+                    </div>
+                    <Image
+                        src={blog.data[0]?.cover?.url ?? `/api/og?title=${blog.data[0]?.title}`}
+                        alt={blog.data[0]?.title ?? 'Blog Cover Image'}
+                        width={600}
+                        height={400}
+                        className="rounded-lg w-full"
+                    />
+                    <article className="prose text-foreground dark:prose-invert mt-20">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                            {blog.data[0]?.blocks.find(block => block.__component === 'shared.rich-text')?.body ?? 'Blog content not available.'}
+                        </ReactMarkdown>
+                    </article>
                 </div>
             </main>
+
+            <CallToAction />
+
+            <FooterSection />
         </>
     );
 }   
