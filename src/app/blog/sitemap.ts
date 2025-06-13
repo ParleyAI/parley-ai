@@ -4,7 +4,7 @@ import type { MetadataRoute } from 'next'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const articles = await strapiClient.collection("articles").find({
         pagination: {
-            pageSize: 100,
+            pageSize: 1000,
         },
     }) as unknown as {
         data: {
