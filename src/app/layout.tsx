@@ -17,6 +17,10 @@ export const metadata: Metadata = {
     { rel: "apple-touch-icon", url: "/apple-touch-icon.png" },
     { rel: "icon", url: "/logo.png" },
   ],
+  robots: {
+    follow: true,
+    index: true,
+  }
 };
 
 const geist = Geist({

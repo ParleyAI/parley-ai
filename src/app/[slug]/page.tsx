@@ -46,6 +46,10 @@ export async function generateMetadata(
         openGraph: {
             images: [article.data[0]?.cover?.url ?? `/api/og?title=${article.data[0]?.title}`],
         },
+        robots: {
+            follow: true,
+            index: true,
+        }
     }
 }
 
