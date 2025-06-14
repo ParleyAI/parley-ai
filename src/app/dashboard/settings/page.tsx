@@ -43,7 +43,7 @@ export default function SettingsPage() {
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
-        defaultValues: {
+        values: {
             name: projectQuery.data?.name ?? "",
             allowedSiteUrl: projectQuery.data?.allowedSiteUrl ?? "",
         },
@@ -54,6 +54,7 @@ export default function SettingsPage() {
             name: values.name,
             allowedSiteUrl: values.allowedSiteUrl,
             projectId: projectQuery.data?.id ?? "",
+            greetingMessage: projectQuery.data?.greetingMessage ?? "",
         }, {
             onSuccess: () => {
                 toast.success("Project updated successfully")

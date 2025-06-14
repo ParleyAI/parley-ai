@@ -48,6 +48,8 @@ RUN \
 FROM --platform=linux/amd64 gcr.io/distroless/nodejs20-debian12 AS runner
 WORKDIR /app
 
+RUN npm install -g @infisical/cli
+
 ENV NODE_ENV production
 
 # ENV NEXT_TELEMETRY_DISABLED 1

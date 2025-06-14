@@ -98,6 +98,7 @@ export const projectRouter = createTRPCRouter({
             projectId: z.string().min(1),
             name: z.string().min(1),
             allowedSiteUrl: z.string().min(1),
+            greetingMessage: z.string().min(1)
         }))
         .mutation(async ({ ctx, input }) => {
             if (!ctx.auth.userId) {
@@ -114,6 +115,7 @@ export const projectRouter = createTRPCRouter({
                 data: {
                     name: input.name,
                     allowedSiteUrl: input.allowedSiteUrl,
+                    greetingMessage: input.greetingMessage
                 }
             });
 

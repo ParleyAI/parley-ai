@@ -16,6 +16,9 @@ export const chatRouter = createTRPCRouter({
                 },
                 include: {
                     project: {
+                        select: {
+                            greetingMessage: true
+                        },
                         include: {
                             user: {
                                 select: {
@@ -78,7 +81,7 @@ export const chatRouter = createTRPCRouter({
                     },
                     {
                         chatId: chat.id,
-                        content: "Hello!, Tell me what your offer is.",
+                        content: product.project.greetingMessage,
                         side: "assistant"
                     }
                 ]

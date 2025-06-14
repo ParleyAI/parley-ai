@@ -37,6 +37,8 @@ model Project {
 
     allowedSiteUrl String
 
+    greetingMessage String @default("Hello!, Tell me what your offer is and i will help you get best price for it.")
+
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }
