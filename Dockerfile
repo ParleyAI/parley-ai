@@ -1,15 +1,8 @@
 ##### DEPENDENCIES
 
 FROM --platform=linux/amd64 node:20-alpine AS deps
-RUN apk add --no-cache libc6-compat openssl bash sudo curl && curl -1sLf \
-    'https://dl.cloudsmith.io/public/infisical/infisical-cli/setup.alpine.sh' | distro=alpine version=3.8.0 codename= sudo -E bash \
-    && apk add infisical
-
-ARG INFISICAL_TOKEN
 
 WORKDIR /app
-
-RUN infisical export > .env --token ${INFISICAL_TOKEN} --env=prod --path="/web"
 
 # Install Prisma Client - remove if not using Prisma
 
@@ -31,7 +24,7 @@ RUN \
 FROM --platform=linux/amd64 node:20-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/.env .env
+COPY --from=deps /.env.example /.env
 COPY . .
 
 # ENV NEXT_TELEMETRY_DISABLED 1
@@ -64,4 +57,4 @@ COPY --from=builder /app/.next/static ./.next/static
 EXPOSE 3000
 ENV PORT 3000
 
-CMD ["server.js"]
+CMD ["infisical", "run", "--path=\"/web\"", "--", "node", "server.js"]
