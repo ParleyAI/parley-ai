@@ -17,18 +17,18 @@ export const chatRouter = createTRPCRouter({
                 include: {
                     project: {
                         select: {
-                            greetingMessage: true
-                        },
-                        include: {
+                            greetingMessage: true,
                             user: {
                                 select: {
                                     id: true,
+                                    subscribed: true
                                 }
                             }
-                        }
+                        },
                     }
                 }
-            }).catch(() => {
+            }).catch((err) => {
+                console.error("Error fetching product:", err);
                 throw new Error("Product not found")
             })
 

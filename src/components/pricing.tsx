@@ -12,7 +12,7 @@ export default function Pricing() {
         token: string;
     }>({
         widgetSource: "http://localhost:3000/widget",
-        token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIwZjg4NTU0OC03MTUxLTRjN2ItOGI0ZC0wNDNjNDFjNWI4YTAiLCJpYXQiOjE3NDg3NTAwNjksImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.kX8IyxLlWf69bJ2CUtRRIE6RAFPF3rTvcRzshYri-PE",
+        token: "eyJhbGciOiJIUzI1NiJ9.eyJwcm9kdWN0SWQiOiIwZjg4NTU0OC03MTUxLTRjN2ItOGI0ZC0wNDNjNDFjNWI4YTAiLCJpYXQiOjE3NTAwMDA3ODIsImlzcyI6Imh0dHBzOi8vcGFybGV5YWkubmV0IiwiYXVkIjoiaHR0cHM6Ly9wYXJsZXlhaS5uZXQvd2lkZ2V0In0.ZQS4pp_CQQh8ZgkP8rwR8KHNV7V7mIv0emQdEIoDeh0",
     });
 
     useEffect(() => {
