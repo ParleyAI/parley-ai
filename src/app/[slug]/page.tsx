@@ -45,6 +45,10 @@ export async function generateMetadata(
         description: article.data[0]?.description,
         openGraph: {
             images: [article.data[0]?.cover?.url ?? `/api/og?title=${article.data[0]?.title}`],
+            siteName: "ParleyAI Blog",
+            title: article.data[0]?.title,
+            description: article.data[0]?.description,
+            type: "article",
         },
         robots: {
             follow: true,

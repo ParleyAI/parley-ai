@@ -17,6 +17,13 @@ export const metadata: Metadata = {
     { rel: "apple-touch-icon", url: "/apple-touch-icon.png" },
     { rel: "icon", url: "/logo.png" },
   ],
+  openGraph: {
+    title: "ParleyAI - Gain more sales with AI negotiation",
+    description: "ParleyAI is a negotiation platform that uses AI to help you negotiate better deals and win more sales.",
+    url: "https://parleyai.net",
+    siteName: "ParleyAI",
+    type: "website",
+  },
   robots: {
     follow: true,
     index: true,
