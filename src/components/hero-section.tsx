@@ -6,7 +6,6 @@ import Image from 'next/image'
 import { TextEffect } from '@/components/ui/text-effect'
 import { AnimatedGroup } from '@/components/ui/animated-group'
 import { HeroHeader } from './header'
-import { useClerk } from '@clerk/nextjs'
 
 const transitionVariants = {
     item: {
@@ -29,8 +28,6 @@ const transitionVariants = {
 }
 
 export default function HeroSection() {
-    const clerk = useClerk()
-
     return (
         <>
             <HeroHeader />
