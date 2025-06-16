@@ -146,14 +146,15 @@ export default function HeroSection() {
                                                 </span>
                                             </Link>
                                         </Button> */}
-                                        <Button
-                                            onClick={() => clerk.openWaitlist()}
-                                            size="lg"
-                                            className="rounded-xl px-5 text-base">
-                                            <span className="text-nowrap">
-                                                Join the waitlist
-                                            </span>
-                                        </Button>
+                                        <Link href="/dashboard">
+                                            <Button
+                                                size="lg"
+                                                className="rounded-xl px-5 text-base">
+                                                <span className="text-nowrap">
+                                                    Get started for free
+                                                </span>
+                                            </Button>
+                                        </Link>
                                     </div>
                                     <Button
                                         key={2}

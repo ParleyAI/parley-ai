@@ -5,7 +5,6 @@ import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import React from 'react'
 import { cn } from '@/lib/utils'
-import { useClerk } from '@clerk/nextjs'
 
 const menuItems = [
     { name: 'Features', href: '/#features' },
@@ -15,8 +14,6 @@ const menuItems = [
 ]
 
 export const HeroHeader = () => {
-    const clerk = useClerk()
-
     const [menuState, setMenuState] = React.useState(false)
     const [isScrolled, setIsScrolled] = React.useState(false)
 
@@ -94,13 +91,14 @@ export const HeroHeader = () => {
                                     className={cn(isScrolled && 'lg:hidden')}>
                                     <span>Sign Up</span>
                                 </Button> */}
-                                <Button
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => clerk.openWaitlist()}
-                                    className={""}>
-                                    <span>Join Waitlist</span>
-                                </Button>
+                                <Link href="/dashboard">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className={""}>
+                                        <span>Dashboard</span>
+                                    </Button>
+                                </Link>
                                 {/* <Button
                                     asChild
                                     size="sm"

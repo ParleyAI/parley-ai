@@ -1,6 +1,6 @@
 "use client"
 
-import { Home, Settings, Blocks, Plus, MessageSquare, Bot } from "lucide-react"
+import { Home, Settings, Blocks, Plus, Bot } from "lucide-react"
 
 import * as React from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
@@ -53,11 +53,11 @@ const items = [
         url: "/dashboard/agents",
         icon: Bot,
     },
-    {
-        title: "Widgets",
-        url: "/dashboard/widgets",
-        icon: MessageSquare,
-    },
+    // {
+    //     title: "Widgets",
+    //     url: "/dashboard/widgets",
+    //     icon: MessageSquare,
+    // },
     {
         title: "Settings",
         url: "/dashboard/settings",

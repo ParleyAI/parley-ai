@@ -27,9 +27,8 @@ export const chatRouter = createTRPCRouter({
                         },
                     }
                 }
-            }).catch((err) => {
-                console.error("Error fetching product:", err);
-                throw new Error("Product not found")
+            }).catch(() => {
+                throw new Error("Something wrong while fetching the product");
             })
 
             if (!product) {
