@@ -56,7 +56,7 @@ export const userRouter = createTRPCRouter({
                 apiKey: env.LEMON_SQUEEZY_API_KEY,
             });
 
-            const response = await createCheckout(182364, 836146, {
+            const response = await createCheckout(182364, 857050, {
                 checkoutData: {
                     custom: {
                         user_id: user.id,
