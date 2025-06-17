@@ -53,7 +53,7 @@ export const userRouter = createTRPCRouter({
             const user = await ctx.clerk.users.getUser(ctx.auth.userId);
 
             lemonSqueezySetup({
-                apiKey: env.LEMON_SQUEEZY_API_KEY,
+                apiKey: "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGQ1OWNlZi1kYmI4LTRlYTUtYjE3OC1kMjU0MGZjZDY5MTkiLCJqdGkiOiJjNmQ2M2UyZDA0MWUwMGU3OTk0ZDMxNTU1MDU2ZTc0ODBmNGEzNzE3ZTM3Mjc4ZmZkNDRjMWE0MzBkZTY4MWJiYmU3ZTM2ZjZiNWJjNjkwZSIsImlhdCI6MTc0OTEzNDI5Ny45NjE5MjIsIm5iZiI6MTc0OTEzNDI5Ny45NjE5MjUsImV4cCI6MjA2NDY2NzA5Ny45MTUyMTksInN1YiI6IjQ3MzU1ODgiLCJzY29wZXMiOltdfQ.FlLATovWxZKCJLiU_xrPlPgu6A9IHyyTOe_MxM21ZFau-Syz4P8qmjzIwfe-30sO41yarzNUZE5wzf2ucHTC6IIkVvRPMyOISL9dLJRPRuNh1pQD6S-c3_fpZT8H3Im6-NanAg2g-9jNEzPbQAs3jBXrbM9ndazNUeEpXO9HNSTmI7R6olaS5s4-c26JpswySgmUIK2xvFznusTEuxrst2j2xoYUg3DRPJ8WhCcLEgZSdO5NpNCdiTQtvxOlMG4lDbq-Q8KXgzCoUSe19W4Q1DhJC4svrkBidpiy_e-qQumZpS4R1NABk6p1Sfsy-4tlbX9-c3xFnyVvdCeruT83D8A3luki3JpHe77basOhnyZnj8VYVVyDpIY65m188aOS-BBsH2UNX5TffL2bLWs_oUhC1guqZjU11LD8ow2a8psX4kQNfg29eWJ8hJ-roWkyUi-W1HNfJmRDEayBEr9bTigFMKsYZwwxeSZbCszgNfhIGkUWfXBPvNeQo65z81d0",
             });
 
             const response = await createCheckout(182364, 857050, {
