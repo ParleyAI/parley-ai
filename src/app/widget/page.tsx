@@ -170,7 +170,12 @@ function Page() {
                     </h1>
                 </div>
                 <Button variant={"ghost"} size={"icon"} onClick={() => {
-                    window.close();
+                    window.parent.postMessage({
+                        secretKey: productQuery.data?.secretKey,
+                        type: "widget-close",
+                        message: "Widget closed",
+                        data: {}
+                    }, productQuery.data ? productQuery.data.project?.allowedSiteUrl : "")
                 }}>
                     <X className="size-6" />
                 </Button>

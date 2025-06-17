@@ -15,10 +15,8 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { api } from "@/trpc/react"
-import { useRouter } from "next/navigation"
 import { Card, CardContent } from "@/components/ui/card"
 import { toast } from "sonner"
-import { Separator } from "@/components/ui/separator"
 
 const formSchema = z.object({
     name: z.string().min(1, { message: "Name is required" }),
@@ -36,7 +34,6 @@ export default function NewProjectComponent({
     onSuccess: () => void;
 }) {
     const projectMutation = api.project.create.useMutation()
-    const router = useRouter()
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
