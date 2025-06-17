@@ -28,8 +28,8 @@ export default function CallToAction() {
                             asChild
                             size="lg"
                             variant="outline">
-                            <Link href="/">
-                                <span>View demo video</span>
+                            <Link href="/pricing">
+                                <span>View Parley in action</span>
                             </Link>
                         </Button>
                     </div>

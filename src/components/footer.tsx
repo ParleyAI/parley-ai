@@ -21,8 +21,8 @@ const links = [
                 href: '/pricing',
             },
             {
-                title: 'Help',
-                href: '/docs',
+                title: 'Docs',
+                href: 'https://docs.parleyai.com',
             },
             {
                 title: 'About',

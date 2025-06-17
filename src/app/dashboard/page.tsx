@@ -7,11 +7,13 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLe
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { type ChartConfig } from "@/components/ui/chart"
 import { Separator } from "@/components/ui/separator"
+import { Infinity } from "lucide-react"
 
 export default function Page() {
   const clerk = useClerk()
   const projectsQuery = api.project.getAll.useQuery();
   const chatsQuery = api.chat.chats.useQuery();
+  const userQuery = api.user.getCurrentUser.useQuery();
 
   const chatChartConfig = {
     chat: {
@@ -47,7 +49,9 @@ export default function Page() {
               Used Projects
             </CardDescription>
             <CardTitle className="text-2xl font-semibold">
-              {projectsQuery.data?.length ?? 0}/1
+              {projectsQuery.data?.length ?? 0}/{userQuery.data?.subscribed ? (
+                <Infinity className="inline-flex items-center" />
+              ) : 1}
             </CardTitle>
           </CardHeader>
         </Card>
