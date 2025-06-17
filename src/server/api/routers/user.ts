@@ -69,7 +69,12 @@ export const userRouter = createTRPCRouter({
                     description: "Upgrade to Pro Plan",
                 },
                 customPrice: input.customPrice * 100,
-            })
+            }).catch((error) => {
+                console.error("Error creating LemonSqueezy checkout:", error);
+                throw new Error("Failed to create checkout");
+            });
+
+            console.log("LemonSqueezy checkout response:", response);
 
             return {
                 other: response,
