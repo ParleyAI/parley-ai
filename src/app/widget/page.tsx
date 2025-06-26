@@ -78,8 +78,7 @@ function Page() {
             };
 
             if (
-                window.parent.origin === productQuery.data?.project.allowedSiteUrl &&
-                document.referrer.startsWith(productQuery.data?.project.allowedSiteUrl) &&
+                document.referrer.startsWith(productQuery.data?.project.allowedSiteUrl ?? "") &&
                 res.productId === productQuery.data?.id
             ) {
                 const chat = await chatMutation.mutateAsync({
