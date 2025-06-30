@@ -27,19 +27,16 @@ const config = {
             }
         ]
     },
-    redirects: async () => [
-        {
-            source: '/:path*',
-            has: [{ type: 'host', value: 'www.parleyai.net' }],
-            destination: 'https://parleyai.net/:path*',
-            permanent: true
-        }
-    ],
+    // redirects: async () => [
+    //     {
+    //         source: '/:path*',
+    //         has: [{ type: 'host', value: 'www.parleyai.net' }],
+    //         destination: 'https://parleyai.net/:path*',
+    //         permanent: true
+    //     }
+    // ],
     reactStrictMode: true,
-    output: "standalone",
-    // env: {
-    //     PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_live_Y2xlcmsucGFybGV5YWkubmV0JA",
-    // }
+    // output: "standalone",
 };
 
 export default config;
